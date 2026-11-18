@@ -1,5 +1,5 @@
 # SDC Website — Project State
-**Last Updated:** 2026-11-14
+**Last Updated:** 2026-11-18
 
 ## Project Overview
 - **Project Name:** SDC Website
@@ -238,6 +238,20 @@ _Update 2026-11-03: the user confirmed real Google sign-in and a register/cancel
 - **Two-account session isolation check (2026-11-14):** signed in a super admin and a temporary student account in two isolated headless Chrome contexts, then requested `/`, `/team`, `/events`, `/opportunities`, `/resources`, `/dashboard` and `/admin` in both orders (A→B and B→A), both with curl and in the browsers. Every response and rendered page carried only its own session name; the sole cross-account occurrence was the public contributor name on an opportunity card that account A had posted. `/admin` redirected the student to `/`. Temporary account deleted and minted sessions revoked (`scope=local`).
 
 - **Partial prefetching (2026-11-06):** enabled `partialPrefetching` alongside Cache Components. Visible links now share one App Shell prefetch per route; the static shell is cached client-side per session when a route reads cookies. Production deploy verified for page responses; a real click-through test still needs a browser.
+
+## Restyle (branch `restyle/site`, forked from `main` on 2026-11-17)
+
+**Standing rules:** `RESTYLE_RULES.md` (hard rules, design direction, checkpoint, per-task checks). Consult it before every restyle task. Task 1 is tokens + checkpoint only; no other page restyled until approved.
+
+- **Task 1 — Tokens + checkpoint (2026-11-17–18):**
+  - `src/app/globals.css`: added theme-independent raw palettes (`--color-sdc-red-*`, `--color-sdc-blue-*`, sampled from the logo) in `@theme`. Roles now swap through semantic tokens (`--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--primary`, `--primary-hover`, `--primary-text`, `--primary-soft`, `--secondary`, `--secondary-soft`, `--on-primary`) defined in `:root` / `.dark` and exposed through `@theme inline`. Light = red primary / blue secondary; dark = blue primary / red secondary. Status colours (open, closing soon, concluded, cancelled) have separate text + soft tokens so brand red is never the only error signal.
+  - `scripts/check-contrast.mjs` parses the CSS and checks every text/background token pair in both themes (body 4.5:1, large text 3:1). All pairs pass on the supplied starting values; the tightest is `on-primary` on `primary` in dark at 4.87:1 (light 5.16:1). No value needed adjustment.
+  - Added fluid `clamp()` type scale (`text-display`, `text-h1`–`text-h3`, 700–800 weight, -0.03em tracking, 1.05 leading), Geist Mono `.eyebrow` with coloured dot, `.body-copy` measure, `shadow-card` (one low-opacity soft shadow, separately tuned for dark), and a global reduced-motion safety net in CSS. Kept Geist Mono because the eyebrow now uses it.
+  - Migrated `Button` and `Badge` to semantic tokens: pill buttons, hairline borders, `rounded-2xl`-style cards in the checkpoint, and four semantic status badge tones. Legacy badge tones remain for unmigrated callers.
+  - **Legacy bridge:** the old `.dark` brand/ink remaps and `.dark .bg-white` overrides stay in place until each component migrates, per the rules. They are marked TEMPORARY in `globals.css` and must be deleted component by component. This is the only remaining place where the old class names change palette by theme.
+  - Checkpoint: new static, noindex route `/restyle-checkpoint` renders raw + semantic swatches, buttons, badges and a card side by side in forced light (`.theme-light`) and dark (`.dark`) panels. Screenshot: `/tmp/opencode/checkpoint-full.png`. Computed-style checks confirm light primary `#d71a2b`, dark primary `#1f74bf`, neutral surfaces, 16px card radius, pill buttons and Geist Mono eyebrows in both themes.
+  - Tooling: ESLint now ignores `.kilo/**` local agent worktrees (they are git-excluded but were being linted, producing 3,636 pre-existing errors/warnings). Verified `npx tsc --noEmit` clean, `npm run lint` with only 2 pre-existing unused-`Button` warnings in admin forms, and `npm run build` green (28 static pages, `/restyle-checkpoint` fully static). No new runtime dependencies; Lighthouse/Chrome installed outside the repo in `/tmp/opencode/lh-tools`.
+  - Lighthouse mobile (median of 3 local production runs, main baseline built from `main` in `/tmp/opencode/lh-baseline`): FCP/LCP — `/` 0.93/0.93 s vs main 0.93/0.93 s (Δ 0.00 s); `/events` 0.91/0.91 s vs 0.91/0.91 s (Δ +0.01 s); `/team` 0.92/0.92 s vs 0.91/0.91 s (Δ +0.01 s); `/opportunities` 0.91/0.91 s vs 0.91/0.91 s (Δ +0.01 s). CLS 0.000 on all four routes. Against the user's last deployed figures (home ≈ 0.96 s, `/events` ≈ 0.93 s) the local runs are 0.02–0.03 s faster, with no regression over 0.1 s. Tooling installed outside the repo (`/tmp/opencode/lh-tools`); no runtime dependencies added.
 
 ## Performance & Polish Roadmap (2026-10-29)
 

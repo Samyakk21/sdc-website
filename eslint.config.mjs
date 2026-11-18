@@ -18,6 +18,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "legacy/**",
+    // Local agent worktrees (kept out of git via .git/info/exclude).
+    ".kilo/**",
   ]),
 ]);
 

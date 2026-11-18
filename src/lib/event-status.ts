@@ -1,12 +1,15 @@
 import type { EventStatus } from "@/lib/types";
 
-export const eventStatusMeta: Record<EventStatus, { label: string; tone: "brand" | "green" | "amber" | "slate" | "red" }> = {
-  registration_open: { label: "Registration Open", tone: "green" },
+export const eventStatusMeta: Record<
+  EventStatus,
+  { label: string; tone: "brand" | "open" | "closing" | "concluded" | "cancelled" }
+> = {
+  registration_open: { label: "Registration Open", tone: "open" },
   upcoming: { label: "Upcoming", tone: "brand" },
-  registration_closed: { label: "Registration Closed", tone: "amber" },
+  registration_closed: { label: "Registration Closed", tone: "closing" },
   ongoing: { label: "Ongoing", tone: "brand" },
-  completed: { label: "Completed", tone: "slate" },
-  cancelled: { label: "Cancelled", tone: "red" },
+  completed: { label: "Completed", tone: "concluded" },
+  cancelled: { label: "Cancelled", tone: "cancelled" },
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;

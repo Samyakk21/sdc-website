@@ -6,18 +6,18 @@ type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 font-medium text-white transition-colors hover:bg-brand-700",
+    "inline-flex items-center justify-center gap-2 rounded-full bg-primary font-medium text-on-primary transition-[transform,opacity] duration-150 ease-out hover:-translate-y-px hover:bg-primary-hover hover:ring-2 hover:ring-primary-soft hover:ring-offset-2 hover:ring-offset-bg active:translate-y-0 active:opacity-90",
   secondary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-ink-900 font-medium text-white transition-colors hover:bg-ink-800",
+    "inline-flex items-center justify-center gap-2 rounded-full bg-secondary-soft font-medium text-secondary ring-1 ring-inset ring-secondary/20 transition-colors hover:bg-secondary-soft/70",
   outline:
-    "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white font-medium text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50",
+    "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface font-medium text-text transition-colors hover:border-text-muted/40 hover:bg-surface-2",
   ghost:
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium text-slate-700 transition-colors hover:bg-slate-100",
+    "inline-flex items-center justify-center gap-2 rounded-full font-medium text-text transition-colors hover:bg-surface-2",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "px-3 py-1.5 text-sm",
-  md: "px-4 py-2.5 text-sm",
+  sm: "px-3.5 py-1.5 text-sm",
+  md: "px-5 py-2.5 text-sm",
   lg: "px-6 py-3 text-base",
 };
 

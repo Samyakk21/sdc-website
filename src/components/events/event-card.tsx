@@ -23,7 +23,13 @@ export function EventCard({ event }: { event: SDCEvent }) {
             <span className="mt-1 text-xs font-medium uppercase tracking-wide text-ink-600">{month}</span>
           </time>
           <div className="min-w-0">
-            <h3 className="text-base font-semibold leading-snug text-slate-900 break-words">
+            <h3
+              className={`text-base font-semibold leading-snug break-words ${
+                event.status === "cancelled"
+                  ? "text-text-muted line-through decoration-1"
+                  : "text-text"
+              }`}
+            >
               <Link href={`/events/${event.slug}`} className="after:absolute after:inset-0">
                 {event.title}
               </Link>
