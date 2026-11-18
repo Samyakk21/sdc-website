@@ -86,6 +86,7 @@ export type TeamMember = {
   quote?: string;
   linkedin?: string;
   email?: string;
+  lead?: boolean;
 };
 
 export type TeamGroup = {
