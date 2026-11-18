@@ -7,7 +7,13 @@ import { eventStatusMeta } from "@/lib/event-status";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 
-export function EventCard({ event }: { event: SDCEvent }) {
+export function EventCard({
+  event,
+  rank,
+}: {
+  event: SDCEvent;
+  rank?: number;
+}) {
   const meta = eventStatusMeta[event.status];
   const day = formatDateShort(event.date).split(" ")[0];
   const month = formatDateShort(event.date).split(" ")[1];
@@ -15,8 +21,16 @@ export function EventCard({ event }: { event: SDCEvent }) {
   return (
     <Card
       as="article"
-      className="group relative flex h-full flex-col p-6 transition-[transform] duration-150 ease-out hover:-translate-y-px hover:border-secondary"
+      className="group relative flex h-full flex-col p-6 transition-[transform] duration-150 ease-out motion-safe:hover:-translate-y-2 hover:border-secondary"
     >
+      {rank !== undefined ? (
+        <span
+          aria-hidden
+          className="absolute top-6 left-6 flex h-6 w-6 items-center justify-center rounded-full bg-secondary-soft text-secondary text-[10px] font-bold"
+        >
+          {String(rank).padStart(2, "0")}
+        </span>
+      ) : null}
       <div className="flex flex-col-reverse items-start gap-3 sm:flex-row sm:justify-between sm:gap-4">
         <div className="flex min-w-0 items-start gap-4">
           <time

@@ -9,6 +9,7 @@ import { CotMSection } from "@/components/home/cotm-section";
 import { ResourcesSection } from "@/components/home/resources-section";
 import { AnnouncementsSection } from "@/components/home/announcements-section";
 import { CtaBand } from "@/components/home/cta-band";
+import { StatsStrip } from "@/components/home/stats-strip";
 import { listEvents } from "@/lib/events-repo";
 import { isFutureEvent } from "@/lib/event-status";
 import { tracks } from "@/lib/content/tracks";
@@ -31,6 +32,7 @@ export default function HomePage() {
       </Suspense>
       {activeTrack ? <CotMSection track={activeTrack} /> : null}
       {resources.length > 0 ? <ResourcesSection resources={resources} /> : null}
+      <StatsStrip />
       <CtaBand />
     </>
   );

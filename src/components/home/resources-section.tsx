@@ -10,7 +10,7 @@ import type { Resource } from "@/lib/types";
 export function ResourcesSection({ resources, limit = 3 }: { resources: Resource[]; limit?: number }) {
   const visible = resources.slice(0, limit);
   return (
-    <section className="bg-slate-50 py-16 sm:py-20">
+    <section className="bg-bg py-16 sm:py-20">
       <Container>
         <SectionHeader
           eyebrow="Resources"
@@ -25,9 +25,9 @@ export function ResourcesSection({ resources, limit = 3 }: { resources: Resource
         />
         {visible.length > 0 ? (
           <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {visible.map((resource) => (
+            {visible.map((resource, index) => (
               <li key={resource.slug}>
-                <ResourceCard resource={resource} />
+                <ResourceCard resource={resource} rank={index + 1} />
               </li>
             ))}
           </ul>
