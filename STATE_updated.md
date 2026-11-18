@@ -291,7 +291,26 @@ _Update 2026-11-03: the user confirmed real Google sign-in and a register/cancel
   - Images below the fold use `loading="lazy"` with accurate `sizes`; lead/member image diameters differ (48 vs 28 rem).
   - Semantic tokens throughout (`bg-surface`, `--border`, `--text`, `--text-muted`, `--primary-text`); no hard-coded `bg-white`/`text-slate-*`. Social pills use `--secondary` hover.
   - Added optional `lead` field to `TeamMember` type; leads marked in `src/lib/content/team.ts`.
-  - `npx tsc --noEmit`, lint, `npm run build` green. Lighthouse/screenshot re-run not possible (Chrome tooling removed from env).
+  - `npx tsc --noEmit`, lint, `npm run build` green. Lighthouse re-run possible again (tooling rebuilt in `/tmp/opencode/lh-tools`): see Task 9/10 results below.
+
+- **Task 9 — Event detail + opportunities (2026-11-19):**
+  - Event detail page (`src/app/(marketing)/events/[slug]/page.tsx`) migrated from hard-coded `text-slate-*`/`bg-slate-*`/`border-slate-*`/`text-brand-*`/`bg-brand-*` to semantic tokens (`--text`, `--text-muted`, `--text-secondary`, `--border`, `--surface`, `--surface-2`, `shadow-card`); description links use `.text-link`; "Career of the Month" badge uses `tone="brand"`.
+  - Register panel migrated: success/error messages use `--status-open`/`--status-cancelled` soft tokens with matching icons; register button uses `--primary`/`--on-primary`/`--primary-hover`; cancel button uses `--status-cancelled` border/text on `--surface-2`.
+  - Opportunity board migrated: neutral `--surface-2` banner (static `blur-3xl` blob removed), `--primary` share buttons, `--secondary-soft`/brand pills, filter chips and inputs on `--surface`/`--border`/`--text` with `--primary` focus, tag/filter chips use `--primary` active / `--surface-2` inactive.
+  - `npx tsc --noEmit`, lint (2 pre-existing warnings only), `npm run build`, contrast script all green.
+
+- **Task 10 — Footer, CTA, empty states (2026-11-19):**
+  - Footer migrated from `bg-ink-950`/`text-slate-*`/`bg-white` to `--surface-2`/`--text`/`--text-muted`/`--border`; nav headings use `--secondary`; links use `--text-muted`→`--primary-text` hover; white logo chip kept (per rules); divider uses `--border`.
+  - EmptyState migrated to `--surface-2`/`--border`/`--text`/`--text-muted`/`--secondary` icon, `rounded-2xl`.
+  - CTA band (restyled in Task 6) confirmed on semantic tokens.
+  - `npx tsc --noEmit`, lint (2 pre-existing warnings only), `npm run build`, contrast script all green.
+
+- **Verification after Task 10 (Lighthouse, median of 3, mobile, local production build):**
+  - `/` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<h1>` (hero headline) ✓
+  - `/events` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<p>` header description (`text-text-muted`)
+  - `/team` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<p>` header description (`text-text-muted`)
+  - `/opportunities` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<p>` header description (`text-text-muted`)
+  - No regression over 0.1s vs agreed baseline (home ≈ 0.96s, /events ≈ 0.93s); all ≈ 0.91s. CLS 0.000 everywhere.
 
 - **Checkpoint removal (2026-11-19):**
   - Removed `/restyle-checkpoint` (`src/app/restyle-checkpoint/page.tsx`) before any merge to `main`. Working tree clean on `restyle/site`; nothing pushed or merged.
