@@ -48,7 +48,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white">
+    <header className="sticky top-0 z-40 border-b border-border bg-surface">
       <nav
         className="mx-auto flex h-16 w-full max-w-[96rem] items-center justify-between gap-4 px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:justify-items-center xl:px-8"
         aria-label="Main"
@@ -65,8 +65,10 @@ export function Navbar({ session }: { session: NavbarSession }) {
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
-                  className={`rounded-md px-2.5 py-2 text-center text-sm font-medium leading-tight transition-colors ${
-                    active ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-slate-100 hover:text-slate-900"
+                  className={`relative rounded-md px-2.5 py-2 text-center text-sm font-medium leading-tight hover:opacity-80 ${
+                    active
+                      ? "text-primary-text after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:rounded-full after:bg-primary"
+                      : "text-text"
                   }`}
                 >
                   {link.label}
@@ -84,28 +86,28 @@ export function Navbar({ session }: { session: NavbarSession }) {
                 href="/dashboard"
                 aria-label="Dashboard"
                 title="Dashboard"
-                className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700 sm:hidden"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary-text sm:hidden"
               >
                 {initials(session.full_name)}
               </Link>
               <Link
                 href="/dashboard"
-                className="hidden items-center gap-2 rounded-lg px-2 py-2 text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:inline-flex"
+                className="hidden items-center gap-2 rounded-lg px-2 py-2 text-text hover:opacity-80 sm:inline-flex"
               >
                 <span
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-100 text-xs font-bold text-brand-700"
+                  className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-soft text-xs font-bold text-primary-text"
                   aria-hidden
                 >
                   {initials(session.full_name)}
                 </span>
-                <span className="max-w-[9rem] truncate text-sm font-medium text-slate-700">
+                <span className="max-w-[9rem] truncate text-sm font-medium">
                   {session.full_name ?? "Your account"}
                 </span>
               </Link>
               <form action={signOut}>
                 <button
                   type="submit"
-                  className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 sm:inline-flex"
+                  className="hidden items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-text-muted hover:opacity-80 sm:inline-flex"
                 >
                   <LogOut className="h-4 w-4" aria-hidden />
                   Sign out
@@ -115,7 +117,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
           ) : (
             <Link
               href="/login"
-              className="hidden rounded-lg bg-ink-900 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-ink-800 sm:inline-flex"
+              className="hidden rounded-full bg-primary px-4 py-2 text-sm font-medium text-on-primary transition-[transform,opacity] duration-150 ease-out hover:-translate-y-px hover:bg-primary-hover hover:opacity-95 sm:inline-flex"
             >
               Sign In
             </Link>
@@ -123,7 +125,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
           <button
             type="button"
             onClick={() => setOpen(!open)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-700 hover:bg-slate-100 xl:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-text hover:bg-surface-2 xl:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -134,7 +136,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
       </nav>
 
       {open ? (
-        <div id="mobile-menu" className="border-t border-slate-200 bg-white xl:hidden">
+        <div id="mobile-menu" className="border-t border-border bg-surface xl:hidden">
           <ul className="mx-auto flex w-full max-w-[96rem] flex-col gap-1 px-4 py-4">
             {navLinks.map((link) => {
               const active = isActive(link.href);
@@ -144,8 +146,10 @@ export function Navbar({ session }: { session: NavbarSession }) {
                     href={link.href}
                     onClick={() => setOpen(false)}
                     aria-current={active ? "page" : undefined}
-                    className={`block rounded-md px-3 py-2.5 text-sm font-medium transition-colors ${
-                      active ? "bg-brand-50 text-brand-700" : "text-slate-700 hover:bg-slate-100"
+                    className={`relative block rounded-md px-3 py-2.5 text-sm font-medium hover:opacity-80 ${
+                      active
+                        ? "text-primary-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-primary"
+                        : "text-text"
                     }`}
                   >
                     {link.label}
@@ -153,20 +157,20 @@ export function Navbar({ session }: { session: NavbarSession }) {
                 </li>
               );
             })}
-            <li className="mt-2 border-t border-slate-100 pt-3">
+            <li className="mt-2 border-t border-border pt-3">
               {session ? (
                 <div className="space-y-2">
                   <Link
                     href="/dashboard"
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg bg-ink-900 px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-ink-800"
+                    className="block rounded-full bg-primary px-4 py-2.5 text-center text-sm font-medium text-on-primary hover:bg-primary-hover"
                   >
                     Dashboard
                   </Link>
                   <form action={signOut}>
                     <button
                       type="submit"
-                      className="block w-full rounded-lg border border-slate-300 px-4 py-2.5 text-center text-sm font-medium text-slate-700 hover:bg-slate-50"
+                      className="block w-full rounded-full border border-border px-4 py-2.5 text-center text-sm font-medium text-text hover:bg-surface-2"
                     >
                       Sign out ({session.full_name ?? "your account"})
                     </button>
@@ -176,7 +180,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
                 <Link
                   href="/login"
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg bg-ink-900 px-4 py-2.5 text-center text-sm font-medium text-white hover:bg-ink-800"
+                  className="block rounded-full bg-primary px-4 py-2.5 text-center text-sm font-medium text-on-primary hover:bg-primary-hover"
                 >
                   Sign In
                 </Link>
