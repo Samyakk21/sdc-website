@@ -3,6 +3,7 @@ import { ArrowUpRight, Users } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Restyle checkpoint",
@@ -88,6 +89,7 @@ function ThemePanel({ theme }: { theme: "light" | "dark" }) {
 
       <div className="mt-6 space-y-7">
         <SwatchGrid title="Raw palette (never swapped)" items={rawSwatches} />
+        <hr className="section-divider" />
         <SwatchGrid title="Semantic tokens" items={semanticSwatches} />
 
         <div>
@@ -119,7 +121,7 @@ function ThemePanel({ theme }: { theme: "light" | "dark" }) {
 
         <div>
           <p className="eyebrow">Card</p>
-          <article className="mt-3 rounded-2xl border border-border bg-surface p-5 shadow-card sm:p-6">
+          <Card className="mt-3 p-5 sm:p-6">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-secondary-soft text-secondary">
               <Users className="h-5 w-5" aria-hidden />
             </span>
@@ -137,7 +139,7 @@ function ThemePanel({ theme }: { theme: "light" | "dark" }) {
               </Button>
               <Badge tone="brand">Brand accent</Badge>
             </div>
-          </article>
+          </Card>
         </div>
       </div>
     </section>
