@@ -228,6 +228,60 @@ h3 {
   line-height: 1.65;
 }
 
+/* ------------------------------ View transitions ------------------------------
+   Next.js 16 <Link viewTransition> opt-in cross-fade (~200–250 ms) for page
+   content. Navbar and footer keep a fixed view-transition-name so they persist
+   in place and only the main content cross-fades. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  /* Let the UA paint old/new layers; we drive duration with keyframes below. */
+}
+::view-transition-old(root) {
+  animation: vt-fade-out 0.2s ease-out both;
+}
+::view-transition-new(root) {
+  animation: vt-fade-in 0.25s ease-in both;
+}
+@keyframes vt-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes vt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+/* Persistent shell — no cross-fade, stays in place across navigations. */
+::view-transition-old(navbar),
+::view-transition-new(navbar),
+::view-transition-old(footer),
+::view-transition-new(footer) {
+  animation: none;
+}
+
+/* ------------------------------ Scroll reveals ------------------------------
+   CSS-only, below-the-fold reveals using animation-timeline: view().
+   Opacity + small translate, no JavaScript. Honor reduced motion. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: reveal both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 55%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+}
+
 /* ------------------------------ Dark mode ------------------------------
    Dark: blue is primary, red is secondary. Page surfaces stay neutral; brand
    colour lives on elements only. */

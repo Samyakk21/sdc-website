@@ -11,7 +11,7 @@ import type { Track } from "@/lib/types";
 export function CotMSection({ track }: { track: Track }) {
   const trackEvents = getEventsByTrack(track.slug);
   return (
-    <section className="relative overflow-hidden bg-surface py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-surface py-16 sm:py-20 reveal">
       <Container className="relative">
         <SectionHeader
           eyebrow="Career of the Month"

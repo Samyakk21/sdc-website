@@ -9,7 +9,7 @@ import { initiatives } from "@/lib/content/initiatives";
 export function InitiativesSection({ limit = 6 }: { limit?: number }) {
   const visible = initiatives.slice(0, limit);
   return (
-    <section className="bg-surface py-16 sm:py-20">
+    <section className="bg-surface py-16 sm:py-20 reveal">
       <Container>
         <SectionHeader
           eyebrow="What we do"

@@ -4,7 +4,7 @@ import { contact } from "@/lib/content/site";
 
 export function CtaBand() {
   return (
-    <section className="bg-bg py-16 sm:py-20">
+    <section className="bg-bg py-16 sm:py-20 reveal">
       <Container>
         <div className="rounded-2xl border border-border bg-surface-2 px-6 py-12 text-center sm:px-12 sm:py-16">
           <h2 className="mx-auto max-w-2xl text-h2 font-bold leading-display tracking-display text-text sm:text-h1">

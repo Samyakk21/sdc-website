@@ -10,7 +10,7 @@ import type { Resource } from "@/lib/types";
 export function ResourcesSection({ resources, limit = 3 }: { resources: Resource[]; limit?: number }) {
   const visible = resources.slice(0, limit);
   return (
-    <section className="bg-bg py-16 sm:py-20">
+    <section className="bg-bg py-16 sm:py-20 reveal">
       <Container>
         <SectionHeader
           eyebrow="Resources"

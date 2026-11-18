@@ -18,7 +18,7 @@ export function AnnouncementsSection({
 }) {
   const visible = announcements.slice(0, limit);
   return (
-    <section className="bg-surface py-16 sm:py-20">
+    <section className="bg-surface py-16 sm:py-20 reveal">
       <Container>
         <SectionHeader
           eyebrow="Announcements"

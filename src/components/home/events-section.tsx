@@ -11,7 +11,7 @@ import type { SDCEvent } from "@/lib/types";
 export function EventsSection({ events, limit = 3 }: { events: SDCEvent[]; limit?: number }) {
   const visible = events.slice(0, limit);
   return (
-    <section className="bg-bg py-16 sm:py-20">
+    <section className="bg-bg py-16 sm:py-20 reveal">
       <Container>
         <SectionHeader
           eyebrow="Events"

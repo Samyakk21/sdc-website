@@ -52,6 +52,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
       <nav
         className="mx-auto flex h-16 w-full max-w-[96rem] items-center justify-between gap-4 px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:justify-items-center xl:px-8"
         aria-label="Main"
+        style={{ viewTransitionName: "navbar" }}
       >
         <div className="justify-self-start">
           <Brand />

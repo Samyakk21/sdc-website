@@ -10,7 +10,7 @@ const highlightIcons = [HandHeart, Compass, CalendarCheck];
 
 export function AboutSection() {
   return (
-    <section className="bg-bg py-16 sm:py-20">
+    <section className="bg-bg py-16 sm:py-20 reveal">
       <Container>
         <SectionHeader
           eyebrow="About"

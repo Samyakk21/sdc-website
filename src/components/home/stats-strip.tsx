@@ -10,7 +10,7 @@ const STATS = [
 
 export function StatsStrip() {
   return (
-    <section className="bg-surface py-12 sm:py-16 border-t border-border">
+    <section className="bg-surface py-12 sm:py-16 border-t border-border reveal">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <dl className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
           {STATS.map((stat) => (
