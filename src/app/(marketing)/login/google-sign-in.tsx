@@ -39,7 +39,7 @@ export function GoogleSignInButton({ next = "/dashboard" }: { next?: string }) {
         type="button"
         onClick={() => void handleSignIn()}
         disabled={loading}
-        className="flex w-full items-center justify-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-3 rounded-lg border border-border bg-surface px-4 py-3 text-sm font-medium text-text transition-[background-color,color] duration-150 ease-out hover:bg-surface-2 hover:text-text disabled:cursor-not-allowed disabled:opacity-60"
       >
         <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden>
           <path
@@ -62,7 +62,7 @@ export function GoogleSignInButton({ next = "/dashboard" }: { next?: string }) {
         {loading ? "Redirecting to Google…" : "Continue with Google"}
       </button>
       {message ? (
-        <p role="alert" className="mt-3 text-sm text-brand-700">
+        <p role="alert" className="mt-3 text-sm text-status-cancelled">
           {message}
         </p>
       ) : null}

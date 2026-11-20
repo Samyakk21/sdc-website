@@ -1,10 +1,8 @@
-import { ArrowRight, Compass, HandHeart } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { LogoMark } from "@/components/layout/logo-mark";
-import { HeroFactChip } from "@/components/ui/hero-fact-chip";
-import { initiatives, aboutHighlights } from "@/lib/content/initiatives";
 
 export function Hero() {
   return (
@@ -93,18 +91,6 @@ export function Hero() {
           </div>
 
           <div className="relative max-w-[24rem]">
-            <HeroFactChip
-              className="absolute -left-8 -top-5 hidden md:flex"
-              label={initiatives.length.toString().padStart(2, "0")}
-              caption="initiatives"
-              icon={<Compass className="h-3.5 w-3.5" aria-hidden />}
-            />
-            <HeroFactChip
-              className="absolute -bottom-5 -right-6 hidden md:flex"
-              label={aboutHighlights.length.toString().padStart(2, "0")}
-              caption="focus areas"
-              icon={<HandHeart className="h-3.5 w-3.5" aria-hidden />}
-            />
             <div className="relative">
               <div
                 className="absolute -inset-1 -z-10 rounded-full"
@@ -118,7 +104,7 @@ export function Hero() {
               />
               <LogoMark
                 preload
-                className="logo-chip relative z-10 h-48 w-48 rounded-full bg-white p-2 shadow-card ring-8 ring-secondary-soft sm:h-52 sm:w-52 sm:p-3 lg:h-56 lg:w-56 lg:p-4"
+                className="logo-chip relative z-10 h-48 w-48 rounded-full bg-white p-2 shadow-card ring-8 ring-secondary-soft sm:h-52 sm:w-52 sm:p-3 lg:h-96 lg:w-96 lg:p-4"
               />
             </div>
           </div>

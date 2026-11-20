@@ -48,7 +48,7 @@ export default async function TrackPage({ params }: PageProps<"/cotm/[slug]">) {
       <Container className="py-12 sm:py-16">
         <Link
           href="/cotm"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-700"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-primary-text"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           Career of the Month
@@ -58,24 +58,24 @@ export default async function TrackPage({ params }: PageProps<"/cotm/[slug]">) {
           <div className="lg:col-span-2">
             <div className="flex flex-wrap items-center gap-2">
               <Badge tone="brand">Career of the Month</Badge>
-              <Badge tone="green">Active</Badge>
+              <Badge tone="open">Active</Badge>
             </div>
-            <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{track.title}</h1>
-            <p className="mt-3 text-lg leading-relaxed text-slate-600">{track.tagline}</p>
+            <h1 className="mt-4 text-3xl font-bold tracking-tight text-text sm:text-4xl">{track.title}</h1>
+            <p className="mt-3 text-lg leading-relaxed text-text-muted">{track.tagline}</p>
 
             <SectionHeading className="mt-10" eyebrow="About the track" title="Why this month" />
-            <p className="mt-4 text-base leading-relaxed text-slate-700">{track.description}</p>
+            <p className="mt-4 text-base leading-relaxed text-text-muted">{track.description}</p>
 
-            <h2 className="mt-8 text-lg font-semibold text-slate-900">Why this matters</h2>
-            <p className="mt-2 text-base leading-relaxed text-slate-700">{track.whyItMatters}</p>
+            <h2 className="mt-8 text-lg font-semibold text-text">Why this matters</h2>
+            <p className="mt-2 text-base leading-relaxed text-text-muted">{track.whyItMatters}</p>
 
             {track.skills.length > 0 ? (
               <>
-                <h2 className="mt-8 text-lg font-semibold text-slate-900">What you'll build</h2>
+                <h2 className="mt-8 text-lg font-semibold text-text">What you'll build</h2>
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                   {track.skills.map((skill) => (
-                    <li key={skill} className="flex items-start gap-2 text-sm text-slate-700">
-                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+                    <li key={skill} className="flex items-start gap-2 text-sm text-text-muted">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary-text" aria-hidden />
                       {skill}
                     </li>
                   ))}
@@ -83,17 +83,17 @@ export default async function TrackPage({ params }: PageProps<"/cotm/[slug]">) {
               </>
             ) : null}
 
-            <h2 className="mt-10 text-lg font-semibold text-slate-900">Timeline</h2>
+            <h2 className="mt-10 text-lg font-semibold text-text">Timeline</h2>
             <ol className="mt-4 space-y-4">
               {track.timeline.map((entry, index) => (
-                <li key={entry.week} className="flex items-start gap-4 rounded-xl border border-slate-200 bg-white p-5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-600 text-sm font-bold text-white">
+                <li key={entry.week} className="flex items-start gap-4 rounded-xl border border-border bg-surface shadow-card p-5">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
                     {index + 1}
                   </span>
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wide text-slate-400">{entry.week}</p>
-                    <h3 className="font-semibold text-slate-900">{entry.title}</h3>
-                    {entry.description ? <p className="mt-1 text-sm text-slate-600">{entry.description}</p> : null}
+                    <p className="text-xs font-medium uppercase tracking-wide text-text-muted">{entry.week}</p>
+                    <h3 className="font-semibold text-text">{entry.title}</h3>
+                    {entry.description ? <p className="mt-1 text-sm text-text-muted">{entry.description}</p> : null}
                   </div>
                 </li>
               ))}
@@ -102,24 +102,24 @@ export default async function TrackPage({ params }: PageProps<"/cotm/[slug]">) {
 
           <aside className="lg:col-span-1">
             <div className="sticky top-24 space-y-6">
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-                <h2 className="text-lg font-semibold text-slate-900">Join this track</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <div className="rounded-xl border border-border bg-surface-2 p-6">
+                <h2 className="text-lg font-semibold text-text">Join this track</h2>
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">
                   Enroll to follow your progress across the month's events.
                 </p>
                 <Button href="/login" className="mt-5 w-full" size="lg">
                   Enroll in this track
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </Button>
-                <p className="mt-4 text-xs text-slate-500">
+                <p className="mt-4 text-xs text-text-muted">
                   {trackEvents.length > 0 ? `Track events: ${trackEvents.length} · ` : ""}
                   Weeks: {track.timeline.length}
                 </p>
               </div>
 
-              <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
-                <h2 className="text-lg font-semibold text-slate-900">Your journey so far</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
+              <div className="rounded-xl border border-border bg-surface-2 p-6">
+                <h2 className="text-lg font-semibold text-text">Your journey so far</h2>
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">
                   Enroll to unlock progress tracking for this track.
                 </p>
               </div>

@@ -60,7 +60,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col">
         <a
           href="#main"
-          className="fixed left-4 top-4 z-50 block -translate-y-96 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white shadow-lg transition-transform focus:translate-y-0"
+          className="fixed left-4 top-4 z-50 block -translate-y-96 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-on-primary shadow-lg transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>

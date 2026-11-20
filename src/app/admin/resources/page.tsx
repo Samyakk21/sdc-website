@@ -73,9 +73,9 @@ export default async function AdminResourcesListPage() {
                     </td>
                     <td className="px-6 py-4">
                       {row.is_published ? (
-                        <Badge tone="green">Published</Badge>
+                        <Badge tone="open">Published</Badge>
                       ) : (
-                        <Badge tone="slate">Draft</Badge>
+                        <Badge tone="concluded">Draft</Badge>
                       )}
                     </td>
                     <td className="px-6 py-4 text-right">

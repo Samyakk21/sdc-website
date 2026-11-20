@@ -50,15 +50,15 @@ export default function CotMPage() {
         description="Each month, Career of the Month takes you deep into a career domain — through events, resources, and activities put together so you actually walk away knowing the field."
       />
 
-      <section className="mt-8 sm:mt-10 rounded-xl border border-amber-200 bg-amber-50 p-6 sm:p-8">
-        <h2 className="text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+      <section className="mt-8 sm:mt-10 rounded-xl border border-border bg-surface-2 p-6 sm:p-8">
+        <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
           Coming January 2027
         </h2>
-        <p className="mt-3 text-lg text-slate-700 sm:text-xl">
+        <p className="mt-3 text-lg text-text-muted sm:text-xl">
           Career of the Month is taking a break this semester and returns in
           January.
         </p>
-        <p className="mt-2 text-sm text-amber-700">
+        <p className="mt-2 text-sm text-text-muted">
           First topic: Bioinformatics — to be confirmed.
         </p>
       </section>
@@ -68,13 +68,13 @@ export default function CotMPage() {
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
-              <div key={step.title} className="rounded-xl border border-slate-200 bg-white p-6">
-                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Step {index + 1}</p>
-                <span className="mt-3 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
+              <div key={step.title} className="rounded-xl border border-border bg-surface shadow-card p-6">
+                <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">Step {index + 1}</p>
+                <span className="mt-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-primary-text">
                   <Icon className="h-5 w-5" aria-hidden />
                 </span>
-                <h2 className="mt-3 font-semibold text-slate-900">{step.title}</h2>
-                <p className="mt-1 text-sm leading-relaxed text-slate-600">{step.description}</p>
+                <h2 className="mt-3 font-semibold text-text">{step.title}</h2>
+                <p className="mt-1 text-sm leading-relaxed text-text-muted">{step.description}</p>
               </div>
             );
           })}
@@ -87,12 +87,12 @@ export default function CotMPage() {
               title="Active track this month"
               description="The track that's running right now."
             />
-            <div className="mt-8 rounded-2xl bg-ink-950 p-8 text-white sm:p-10">
+            <div className="mt-8 rounded-2xl border border-border bg-surface p-8 shadow-card sm:p-10">
               <div className="grid items-center gap-8 lg:grid-cols-3">
                 <div className="lg:col-span-2">
-                  <p className="text-sm uppercase tracking-wider text-brand-400">This month</p>
-                  <h2 className="mt-2 text-3xl font-bold">{active.title}</h2>
-                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">{active.tagline}</p>
+                  <p className="text-sm uppercase tracking-wider text-secondary">This month</p>
+                  <h2 className="mt-2 text-3xl font-bold text-text">{active.title}</h2>
+                  <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted">{active.tagline}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
                     <Button href={`/cotm/${active.slug}`} variant="primary" size="md">
                       Enroll now
@@ -102,7 +102,7 @@ export default function CotMPage() {
                       href={`/cotm/${active.slug}`}
                       variant="outline"
                       size="md"
-                      className="border-slate-600 text-white hover:border-slate-500 hover:bg-white/10 hover:text-white"
+                      className="border border-border text-text hover:border-primary hover:bg-surface-2 hover:text-text"
                     >
                       View track details
                     </Button>

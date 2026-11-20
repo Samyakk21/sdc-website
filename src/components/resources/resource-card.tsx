@@ -44,7 +44,7 @@ export function ResourceCard({
         <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary-soft text-secondary">
           <Icon className="h-5 w-5" aria-hidden />
         </span>
-        <Badge tone="ink">{resource.type}</Badge>
+        <Badge tone="brand">{resource.type}</Badge>
       </div>
       <h3 className="mt-4 text-base font-semibold leading-snug text-text">{resource.title}</h3>
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-text-muted">{resource.description}</p>

@@ -53,7 +53,7 @@ export default function EventsPage() {
               />
               <ol className="mt-8 space-y-4">
                 {sortedAnnouncements.map((announcement) => (
-                  <li key={announcement.title} className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+                  <li key={announcement.title} className="rounded-xl border border-border bg-surface shadow-card p-6 sm:p-8">
                     <div className="flex flex-wrap items-center gap-2">
                       {announcement.pinned ? (
                         <Badge tone="brand">
@@ -61,12 +61,12 @@ export default function EventsPage() {
                           Pinned
                         </Badge>
                       ) : null}
-                      <time className="text-xs text-slate-500" dateTime={announcement.date}>
+                      <time className="text-xs text-text-muted" dateTime={announcement.date}>
                         {formatDate(announcement.date)}
                       </time>
                     </div>
-                    <h3 className="mt-3 text-xl font-semibold text-slate-900">{announcement.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{announcement.body}</p>
+                    <h3 className="mt-3 text-xl font-semibold text-text">{announcement.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-text-muted">{announcement.body}</p>
                   </li>
                 ))}
               </ol>

@@ -26,20 +26,20 @@ export default function InitiativesPage() {
             <article
               key={initiative.slug}
               id={initiative.slug}
-              className="grid gap-6 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:grid-cols-3"
+              className="grid gap-6 rounded-xl border border-border bg-surface shadow-card p-6 sm:p-8 lg:grid-cols-3"
             >
               <div className="lg:col-span-1">
-                <p className="text-sm font-medium text-slate-400">0{index + 1}</p>
-                <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">{initiative.title}</h2>
+                <p className="text-sm font-medium text-text-muted">0{index + 1}</p>
+                <h2 className="mt-2 text-2xl font-bold tracking-tight text-text">{initiative.title}</h2>
               </div>
               <div className="lg:col-span-2">
-                <p className="text-base leading-relaxed text-slate-600">{initiative.description}</p>
+                <p className="text-base leading-relaxed text-text-muted">{initiative.description}</p>
                 {initiative.href ? (
                   <a
                     href={initiative.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+                    className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-link"
                   >
                     Visit the {initiative.shortTitle} website
                     <ArrowUpRight className="h-4 w-4" aria-hidden />

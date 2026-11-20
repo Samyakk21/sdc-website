@@ -9,13 +9,6 @@ const tones = {
   closing: "bg-status-closing-soft text-status-closing ring-status-closing/20",
   concluded: "bg-status-concluded-soft text-status-concluded ring-status-concluded/20",
   cancelled: "border border-dashed border-status-cancelled text-status-cancelled",
-
-  // Legacy tones for unmigrated callers (category/admin labels).
-  green: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
-  amber: "bg-amber-50 text-amber-700 ring-amber-600/20",
-  slate: "bg-slate-100 text-slate-600 ring-slate-500/20",
-  red: "bg-red-50 text-red-700 ring-red-600/20",
-  ink: "bg-ink-50 text-ink-800 ring-ink-600/20",
 } as const;
 
 const statusIcons = {
@@ -28,7 +21,7 @@ const statusIcons = {
 type Tone = keyof typeof tones;
 
 export function Badge({
-  tone = "slate",
+  tone = "brand",
   children,
   className = "",
 }: {
