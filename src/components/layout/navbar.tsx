@@ -27,6 +27,8 @@ export function Navbar({ session }: { session: NavbarSession }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+  const prevPathname = useRef(pathname);
 
   // Body scroll lock while the menu is open.
   useEffect(() => {
@@ -43,10 +45,13 @@ export function Navbar({ session }: { session: NavbarSession }) {
     };
   }, [open]);
 
-  // Close on Escape.
+  // Close on Escape and return focus to the toggle synchronously.
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
     }
     if (open) {
       document.addEventListener("keydown", onKeyDown);
@@ -54,16 +59,28 @@ export function Navbar({ session }: { session: NavbarSession }) {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [open]);
 
-  // Close on browser back/forward (popstate).
+  // Close when the route changes (back/forward or client-side navigation).
+  useEffect(() => {
+    if (pathname !== prevPathname.current && open) {
+      prevPathname.current = pathname;
+      setOpen(false);
+      toggleRef.current?.focus();
+    }
+    prevPathname.current = pathname;
+  }, [pathname, open]);
+
+  // Close on browser back/forward (popstate), complementing the usePathname
+  // handler above so the menu never stays open across a navigation.
   useEffect(() => {
     function onPopState() {
       setOpen(false);
+      toggleRef.current?.focus();
     }
     window.addEventListener("popstate", onPopState);
     return () => window.removeEventListener("popstate", onPopState);
   }, []);
 
-  // Focus trap: move focus into the panel on open, keep Tab inside it.
+  // Move focus into the panel when it opens and trap Tab inside it while open.
   useEffect(() => {
     if (!open || !panelRef.current) return;
     const panel = panelRef.current;
@@ -71,7 +88,6 @@ export function Navbar({ session }: { session: NavbarSession }) {
     if (focusable.length > 0) {
       focusable[0].focus();
     }
-
     function onTab(event: KeyboardEvent) {
       if (event.key !== "Tab") return;
       event.preventDefault();
@@ -112,7 +128,6 @@ export function Navbar({ session }: { session: NavbarSession }) {
       <nav
         className="mx-auto flex h-16 w-full max-w-[96rem] items-center justify-between gap-4 px-4 sm:px-6 xl:grid xl:grid-cols-[1fr_auto_1fr] xl:justify-items-center xl:px-8"
         aria-label="Main"
-        style={{ viewTransitionName: "navbar" }}
       >
         <div className="justify-self-start">
           <Brand />
@@ -185,6 +200,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
           )}
           <button
             type="button"
+            ref={toggleRef}
             onClick={() => setOpen(!open)}
             className="inline-flex h-10 w-10 items-center justify-center rounded-md text-text hover:bg-surface-2 xl:hidden"
             aria-expanded={open}
@@ -199,6 +215,7 @@ export function Navbar({ session }: { session: NavbarSession }) {
       <div
         id="mobile-menu"
         ref={panelRef}
+        inert={!open}
         className={`fixed inset-0 z-40 bg-surface border-t border-border xl:hidden ${
           open
             ? "opacity-100 translate-y-0 pointer-events-auto"

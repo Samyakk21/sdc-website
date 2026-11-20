@@ -16,7 +16,7 @@ const pageLinks = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-border bg-surface-2 py-12 sm:py-16 text-text-muted" style={{ viewTransitionName: "footer" }}>
+    <footer className="mt-auto border-t border-border bg-surface-2 py-12 sm:py-16 text-text-muted">
       <Container className="py-12 sm:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div>
