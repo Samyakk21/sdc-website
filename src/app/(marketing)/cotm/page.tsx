@@ -22,21 +22,25 @@ const steps = [
     icon: UserPlus,
     title: "Enroll",
     description: "Join the track with your IISER Bhopal account.",
+    tint: "nb-tint-blue",
   },
   {
     icon: CalendarCheck,
     title: "Participate",
     description: "Attend the track's events and work through its resources.",
+    tint: "nb-tint-red",
   },
   {
     icon: Gauge,
     title: "Track progress",
     description: "Watch your progress grow as you join each part of the track.",
+    tint: "nb-tint-blue",
   },
   {
     icon: Trophy,
     title: "Complete",
     description: "Reach the threshold to complete the track.",
+    tint: "nb-tint-red",
   },
 ];
 
@@ -50,25 +54,27 @@ export default function CotMPage() {
         description="Each month, Career of the Month takes you deep into a career domain — through events, resources, and activities put together so you actually walk away knowing the field."
       />
 
-      <section className="mt-8 sm:mt-10 rounded-xl border border-border bg-surface-2 p-6 sm:p-8">
-        <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
-          Coming January 2027
-        </h2>
-        <p className="mt-3 text-lg text-text-muted sm:text-xl">
-          Career of the Month is taking a break this semester and returns in
-          January.
-        </p>
-        <p className="mt-2 text-sm text-text-muted">
-          First topic: Bioinformatics — to be confirmed.
-        </p>
-      </section>
+      <Container className="pt-8 sm:pt-10">
+        <section className="nb-card nb-tint-yellow p-6 sm:p-8">
+          <h2 className="text-3xl font-bold tracking-tight text-text sm:text-4xl">
+            Coming January 2027
+          </h2>
+          <p className="mt-3 text-lg text-text-muted sm:text-xl">
+            Career of the Month is taking a break this semester and returns in
+            January.
+          </p>
+          <p className="mt-2 text-sm text-text-muted">
+            First topic: Bioinformatics — to be confirmed.
+          </p>
+        </section>
+      </Container>
 
       <Container className="py-16 sm:py-20">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {steps.map((step, index) => {
             const Icon = step.icon;
             return (
-              <div key={step.title} className="rounded-xl border border-border bg-surface shadow-card p-6">
+              <div key={step.title} className={`nb-card ${step.tint} p-6`}>
                 <p className="text-xs font-semibold uppercase tracking-wider text-text-muted">Step {index + 1}</p>
                 <span className="mt-3 flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-primary-text">
                   <Icon className="h-5 w-5" aria-hidden />
@@ -87,14 +93,14 @@ export default function CotMPage() {
               title="Active track this month"
               description="The track that's running right now."
             />
-            <div className="mt-8 rounded-2xl border border-border bg-surface p-8 shadow-card sm:p-10">
+            <div className="nb-card mt-8 p-8 sm:p-10">
               <div className="grid items-center gap-8 lg:grid-cols-3">
                 <div className="lg:col-span-2">
                   <p className="text-sm uppercase tracking-wider text-secondary">This month</p>
                   <h2 className="mt-2 text-3xl font-bold text-text">{active.title}</h2>
                   <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-muted">{active.tagline}</p>
                   <div className="mt-6 flex flex-wrap gap-3">
-                    <Button href={`/cotm/${active.slug}`} variant="primary" size="md">
+                    <Button href={`/cotm/${active.slug}`} variant="action" size="md">
                       Enroll now
                       <ArrowRight className="h-4 w-4" aria-hidden />
                     </Button>
@@ -102,7 +108,6 @@ export default function CotMPage() {
                       href={`/cotm/${active.slug}`}
                       variant="outline"
                       size="md"
-                      className="border border-border text-text hover:border-primary hover:bg-surface-2 hover:text-text"
                     >
                       View track details
                     </Button>

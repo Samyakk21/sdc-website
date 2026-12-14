@@ -33,13 +33,13 @@ export function CotMSection({ track }: { track: Track }) {
                 Explore this track
                 <ArrowRight className="h-4 w-4" aria-hidden />
               </Button>
-              <Button href="/cotm" variant="outline" size="md" className="border-border text-text hover:border-secondary hover:bg-surface-2">
+              <Button href="/cotm" variant="outline" size="md">
                 All tracks
               </Button>
             </div>
           </div>
 
-          <Card as="div" className="p-6 ring-1 ring-inset ring-border">
+          <Card as="div" className="p-6">
             <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-secondary">
               <Compass className="h-4 w-4" aria-hidden />
               This month's journey

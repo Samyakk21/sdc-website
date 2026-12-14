@@ -108,7 +108,7 @@ export function OpportunityForm({
         role="dialog"
         aria-modal="true"
         aria-labelledby="opportunity-form-title"
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-border bg-surface p-6 shadow-card sm:rounded-2xl sm:p-8"
+        className="nb-card max-h-[92vh] w-full max-w-2xl overflow-y-auto p-6 sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
@@ -133,14 +133,14 @@ export function OpportunityForm({
         </div>
 
         {state?.ok ? (
-          <div className="mt-8 rounded-xl border border-status-open bg-status-open-soft p-6 text-center">
+          <div className="nb-card mt-8 border-status-open bg-status-open-soft p-6 text-center">
             <CheckCircle2 className="mx-auto h-10 w-10 text-status-open" aria-hidden />
             <h3 className="mt-3 text-lg font-semibold text-text">Thanks for sharing!</h3>
             <p className="mt-1 text-sm text-text-muted">{state.message}</p>
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover"
+              className="nb-btn nb-btn-primary mt-5 px-5 py-2.5 text-sm"
             >
               Back to opportunities
             </button>
@@ -254,7 +254,7 @@ export function OpportunityForm({
                     role="listbox"
                     aria-multiselectable="true"
                     aria-label="Departments"
-                    className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-card"
+                    className="nb-card absolute z-20 mt-1 max-h-64 w-full overflow-y-auto p-1"
                   >
                     {departments.map((department) => {
                       const active = selectedDepartments.has(department);
@@ -349,7 +349,7 @@ export function OpportunityForm({
                     role="listbox"
                     aria-multiselectable="true"
                     aria-label="Tags"
-                    className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-border bg-surface p-1 shadow-card"
+                    className="nb-card absolute z-20 mt-1 max-h-64 w-full overflow-y-auto p-1"
                   >
                     {opportunityTags.map((tag) => {
                       const active = tags.includes(tag);
@@ -431,14 +431,14 @@ export function OpportunityForm({
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-text-muted transition-[background-color] duration-150 ease-out hover:bg-surface-2"
+                className="nb-btn nb-btn-outline px-5 py-2.5 text-sm text-text-muted"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={pending}
-                className="rounded-lg bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover disabled:cursor-wait disabled:opacity-60"
+                className="nb-btn nb-btn-primary nb-bounce px-5 py-2.5 text-sm disabled:cursor-wait disabled:opacity-60"
               >
                 {pending ? "Sharing…" : "Share opportunity"}
               </button>

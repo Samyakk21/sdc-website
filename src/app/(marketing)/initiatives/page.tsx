@@ -26,7 +26,7 @@ export default function InitiativesPage() {
             <article
               key={initiative.slug}
               id={initiative.slug}
-              className="grid gap-6 rounded-xl border border-border bg-surface shadow-card p-6 sm:p-8 lg:grid-cols-3"
+              className="nb-card grid gap-6 p-6 sm:p-8 lg:grid-cols-3"
             >
               <div className="lg:col-span-1">
                 <p className="text-sm font-medium text-text-muted">0{index + 1}</p>

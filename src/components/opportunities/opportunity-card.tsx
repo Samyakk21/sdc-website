@@ -20,10 +20,16 @@ export function OpportunityCard({
   opportunity,
   isSignedIn,
   rank,
+  preview = false,
+  postedLabel,
 }: {
   opportunity: Opportunity;
   isSignedIn: boolean;
   rank?: number;
+  /** Compact, read-only card for the home page: no vote or apply controls. */
+  preview?: boolean;
+  /** Pre-formatted relative timestamp (e.g. "3 days ago") for the preview. */
+  postedLabel?: string;
 }) {
   const [hasUpvoted, setHasUpvoted] = useState(opportunity.has_upvoted);
   const [count, setCount] = useState(opportunity.upvote_count);
@@ -43,10 +49,52 @@ export function OpportunityCard({
     });
   }
 
+  // Home page teaser: same card surface and typography, but nothing focusable
+  // inside and no action row. It is plain content, not a link or a button.
+  if (preview) {
+    return (
+      <Card as="article" className="flex h-full flex-col p-5">
+        {opportunity.tags.length > 0 ? (
+          <div className="flex flex-wrap gap-1.5">
+            {opportunity.tags.slice(0, 2).map((tag) => (
+              <span
+                key={tag}
+                className="inline-flex max-w-full truncate rounded-full bg-secondary-soft px-2.5 py-0.5 text-xs font-semibold text-secondary"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+        ) : null}
+        <p className="mt-4 break-words text-xs font-semibold uppercase tracking-wider text-text-muted">
+          {opportunity.organization}
+        </p>
+        <h3 className="mt-1 line-clamp-2 break-words text-base font-semibold leading-snug tracking-tight text-text">
+          {opportunity.title}
+        </h3>
+        <p className="mt-2 line-clamp-2 break-words text-sm leading-relaxed text-text-muted">
+          {opportunity.description}
+        </p>
+        <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-4 text-xs text-text-muted">
+          {opportunity.department.slice(0, 2).map((department) => (
+            <span key={department} className="truncate">
+              {department}
+            </span>
+          ))}
+          {postedLabel ? (
+            <time className="ml-auto shrink-0" dateTime={opportunity.created_at}>
+              {postedLabel}
+            </time>
+          ) : null}
+        </div>
+      </Card>
+    );
+  }
+
   return (
     <Card
       as="article"
-      className="group relative flex h-full flex-col p-5 sm:p-6 transition-[transform] duration-150 ease-out motion-safe:hover:-translate-y-2 hover:border-secondary"
+      className="group relative flex h-full flex-col p-5 sm:p-6"
     >
       {rank !== undefined ? (
         <span
@@ -116,9 +164,9 @@ export function OpportunityCard({
               disabled={pending}
               aria-pressed={hasUpvoted}
               aria-label={`${hasUpvoted ? "Remove upvote" : "Upvote"} ${opportunity.title}; ${count} upvotes`}
-              className={`inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold transition-[transform,opacity] duration-150 ease-out disabled:cursor-wait disabled:opacity-60 ${
+              className={`nb-btn nb-btn-outline px-3 py-2 text-sm disabled:cursor-wait disabled:opacity-60 ${
                 hasUpvoted
-                  ? "border-secondary bg-secondary-soft text-secondary hover:bg-surface-2 hover:opacity-90"
+                  ? "border-secondary bg-secondary-soft text-secondary hover:opacity-90"
                   : "text-text-muted hover:border-secondary hover:bg-surface-2 hover:text-text"
               }`}
             >
@@ -128,7 +176,7 @@ export function OpportunityCard({
           ) : (
             <Link
               href="/login?next=/opportunities"
-              className="inline-flex items-center gap-2 rounded-lg border border-border px-3 py-2 text-sm font-semibold text-text-muted transition-[transform,opacity] duration-150 ease-out hover:border-secondary hover:bg-surface-2 hover:text-text"
+              className="nb-btn nb-btn-outline px-3 py-2 text-sm text-text-muted hover:border-secondary hover:bg-surface-2 hover:text-text"
               aria-label={`Sign in to upvote ${opportunity.title}; ${count} upvotes`}
             >
               <ArrowUp className="h-4 w-4" aria-hidden />
@@ -142,7 +190,7 @@ export function OpportunityCard({
           href={opportunity.application_url}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-[transform,opacity] duration-150 ease-out hover:-translate-y-px hover:bg-primary-hover hover:opacity-95"
+          className="nb-btn nb-btn-primary px-4 py-2.5 text-sm"
         >
           Apply now
           <ExternalLink className="h-4 w-4" aria-hidden />

@@ -95,7 +95,7 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col items-start justify-between gap-3 border-t border-border pt-6 text-xs text-text-muted sm:flex-row sm:items-center">
-          <p>© 2026 Student Development Council. All rights reserved.</p>
+          <p>© 2026 Student Development Council.</p>
           <p>{contact.institute}</p>
         </div>
       </Container>

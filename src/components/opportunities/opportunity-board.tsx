@@ -95,7 +95,7 @@ export function OpportunityBoard({
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-2xl border border-border bg-surface-2 px-6 py-8 sm:px-9 sm:py-10">
+      <section className="nb-card relative overflow-hidden bg-surface-2 px-6 py-8 sm:px-9 sm:py-10">
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary-soft px-3 py-1 text-xs font-medium text-secondary">
@@ -114,7 +114,7 @@ export function OpportunityBoard({
               type="button"
               onClick={() => setShowForm(true)}
               disabled={!isAvailable}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+              className="nb-btn nb-btn-primary nb-bounce shrink-0 px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Plus className="h-4 w-4" aria-hidden />
               Share an opportunity
@@ -122,7 +122,7 @@ export function OpportunityBoard({
           ) : isAvailable ? (
             <Link
               href="/login?next=/opportunities"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 text-sm font-semibold text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover"
+              className="nb-btn nb-btn-primary shrink-0 px-5 py-3 text-sm"
             >
               <Plus className="h-4 w-4" aria-hidden />
               Sign in to share
@@ -261,14 +261,14 @@ export function OpportunityBoard({
                   <button
                     type="button"
                     onClick={() => setShowForm(true)}
-                    className="rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover"
+                    className="nb-btn nb-btn-primary px-4 py-2.5 text-sm"
                   >
                     Share the first opportunity
                   </button>
                 ) : (
                   <Link
                     href="/login?next=/opportunities"
-                    className="inline-flex rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover"
+                    className="nb-btn nb-btn-primary px-4 py-2.5 text-sm"
                   >
                     Sign in to share
                   </Link>

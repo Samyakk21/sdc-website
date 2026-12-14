@@ -53,7 +53,7 @@ export default function EventsPage() {
               />
               <ol className="mt-8 space-y-4">
                 {sortedAnnouncements.map((announcement) => (
-                  <li key={announcement.title} className="rounded-xl border border-border bg-surface shadow-card p-6 sm:p-8">
+                  <li key={announcement.title} className="nb-card p-6 sm:p-8">
                     <div className="flex flex-wrap items-center gap-2">
                       {announcement.pinned ? (
                         <Badge tone="brand">

@@ -3,6 +3,7 @@ import { ArrowRight, CalendarRange } from "lucide-react";
 
 import type { Track } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
+import { Card } from "@/components/ui/card";
 
 const trackStatusTone = {
   planned: "brand",
@@ -12,7 +13,11 @@ const trackStatusTone = {
 
 export function TrackCard({ track, eventCount }: { track: Track; eventCount: number }) {
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border border-border bg-surface shadow-card p-6 motion-safe:hover:-translate-y-2 motion-safe:hover:border-secondary transition-[transform,border-color] duration-150 ease-out">
+    <Card
+      as="article"
+      interactive
+      className="group relative flex h-full flex-col p-6"
+    >
       <div className="flex items-center justify-between gap-4">
         <Badge tone={trackStatusTone[track.status]}>
           {track.status === "active" ? "Current Track" : "Past Track"}
@@ -37,6 +42,6 @@ export function TrackCard({ track, eventCount }: { track: Track; eventCount: num
           <ArrowRight className="ml-1 inline h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
         </span>
       </div>
-    </article>
+    </Card>
   );
 }

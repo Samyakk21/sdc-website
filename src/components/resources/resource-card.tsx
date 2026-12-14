@@ -30,7 +30,7 @@ export function ResourceCard({
   return (
     <Card
       as="article"
-      className="group relative flex h-full flex-col p-6 transition-[transform] duration-150 ease-out motion-safe:hover:-translate-y-2 hover:border-secondary"
+      className="group relative flex h-full flex-col p-6"
     >
       {rank !== undefined ? (
         <span

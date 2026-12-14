@@ -34,14 +34,14 @@ export default function AboutPage() {
 
         <ul className="mt-12 grid gap-6 sm:grid-cols-3">
           {aboutHighlights.map((highlight) => (
-            <li key={highlight.title} className="rounded-xl border border-border bg-surface p-6 shadow-card">
+            <li key={highlight.title} className="nb-card p-6">
               <h2 className="text-lg font-semibold text-text">{highlight.title}</h2>
               <p className="mt-2 text-sm leading-relaxed text-text-muted">{highlight.description}</p>
             </li>
           ))}
         </ul>
 
-        <div className="mt-12 flex items-center justify-between gap-4 rounded-xl border border-border bg-surface-2 p-6">
+        <div className="nb-card mt-12 flex items-center justify-between gap-4 bg-surface-2 p-6">
           <div>
             <h2 className="text-lg font-semibold text-text">Meet the team</h2>
             <p className="mt-1 text-sm text-text-muted">
@@ -53,7 +53,7 @@ export default function AboutPage() {
           </Button>
         </div>
 
-        <div className="mt-12 rounded-2xl bg-surface p-8 text-text sm:p-12">
+        <div className="nb-card mt-12 bg-surface p-8 text-text sm:p-12">
           <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
             <div>
               <h2 className="text-2xl font-bold text-text">Want to get involved?</h2>

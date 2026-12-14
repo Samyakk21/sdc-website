@@ -123,6 +123,19 @@
   --status-cancelled: #9f1239;
   --status-cancelled-soft: #fdecef;
 
+  /* Neubrutalist card + button tokens. The ink is the hard edge colour; the
+     accent reuses the existing brand red rather than adding a new colour. */
+  --nb-ink: #111827;
+  --nb-accent: var(--color-sdc-red-600);
+  --nb-on-accent: #ffffff;
+  --nb-radius: 10px;
+  --nb-border: 2px;
+  --nb-border-thick: 6px;
+  --nb-btn-border-thick: 4px;
+  --nb-tint-yellow: #fef9c3;
+  --nb-tint-red: #fdecee;
+  --nb-tint-blue: #e8f0f8;
+
   --shadow-soft: 0 1px 2px rgb(15 23 34 / 0.05), 0 10px 28px rgb(15 23 34 / 0.05);
 
   --background: var(--bg);
@@ -228,6 +241,165 @@ h3 {
   line-height: 1.65;
 }
 
+/* --------------------------- Neubrutalist cards ---------------------------
+   One shared chunky-window surface: hairline top/left edge, thick bottom/right
+   edge, firm corners, no soft shadow. Interactive cards add a small lift. */
+@layer components {
+  .nb-card {
+    box-sizing: border-box;
+    border-style: solid;
+    border-color: var(--nb-ink);
+    border-width: var(--nb-border) var(--nb-border-thick) var(--nb-border-thick) var(--nb-border);
+    border-radius: var(--nb-radius);
+    background-color: var(--surface);
+  }
+
+  .nb-card-clickable {
+    cursor: pointer;
+    transition: transform 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .nb-card-clickable:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .nb-card-clickable:active {
+    transform: translateY(-1px);
+  }
+
+  /* Optional pastel tints for cards that carry a category or status. Text
+     keeps using the semantic text tokens, so contrast stays AA in both themes. */
+  .nb-tint-yellow {
+    background-color: var(--nb-tint-yellow);
+  }
+  .nb-tint-red {
+    background-color: var(--nb-tint-red);
+  }
+  .nb-tint-blue {
+    background-color: var(--nb-tint-blue);
+  }
+
+  /* ------------------------------ Buttons ------------------------------ */
+  .nb-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-style: solid;
+    border-color: var(--nb-ink);
+    border-width: var(--nb-border) var(--nb-btn-border-thick) var(--nb-btn-border-thick) var(--nb-border);
+    border-radius: var(--nb-radius);
+    font-weight: 600;
+    transition:
+      transform 150ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .nb-btn:not(:disabled):not([aria-disabled="true"]):hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .nb-btn:not(:disabled):not([aria-disabled="true"]):active {
+    transform: translateY(1px);
+  }
+
+  .nb-btn:disabled,
+  .nb-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .nb-btn-primary {
+    background-color: var(--nb-accent);
+    color: var(--nb-on-accent);
+  }
+  .nb-btn-secondary {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+  .nb-btn-outline {
+    background-color: transparent;
+    color: var(--text);
+  }
+  .nb-btn-ghost {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--text);
+  }
+  .nb-btn-danger {
+    background-color: var(--surface);
+    color: var(--status-cancelled);
+  }
+
+  @media (hover: hover) {
+    .nb-btn-primary:not(:disabled):not([aria-disabled="true"]):hover {
+      background-color: color-mix(in oklab, var(--nb-accent) 86%, black);
+    }
+    .nb-btn-secondary:not(:disabled):not([aria-disabled="true"]):hover,
+    .nb-btn-outline:not(:disabled):not([aria-disabled="true"]):hover,
+    .nb-btn-danger:not(:disabled):not([aria-disabled="true"]):hover {
+      background-color: var(--surface-2);
+    }
+    .nb-btn-ghost:not(:disabled):not([aria-disabled="true"]):hover {
+      background-color: var(--surface-2);
+    }
+  }
+}
+
+/* Focus rings live outside the layer so they beat the global :focus-visible
+   rule. Never remove them. */
+.nb-card-clickable:focus-visible,
+.nb-btn:focus-visible {
+  outline: 3px solid var(--nb-accent);
+  outline-offset: 2px;
+  border-radius: var(--nb-radius);
+}
+
+/* Bouncing commit actions. Only runs for pointer devices, only when the
+   button is actually actionable, and never for reduced-motion users. */
+@keyframes nb-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (hover: hover) {
+  .nb-bounce:not(:disabled):not([aria-disabled="true"]):hover,
+  .nb-bounce:not(:disabled):not([aria-disabled="true"]):focus-visible {
+    animation: nb-bounce 0.6s ease-in-out infinite;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .nb-bounce {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-card-clickable:hover,
+  .nb-card-clickable:active,
+  .nb-btn:hover,
+  .nb-btn:active {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .nb-card-clickable:hover {
+      background-color: var(--surface-2);
+    }
+  }
+}
+
 /* ------------------------------ Scroll reveals ------------------------------
    CSS-only, below-the-fold reveals using animation-timeline: view().
    Opacity + small translate, no JavaScript. Honor reduced motion. */
@@ -281,6 +453,14 @@ h3 {
   --status-concluded-soft: #1e222a;
   --status-cancelled: #fda4af;
   --status-cancelled-soft: #2a1519;
+
+  /* Neubrutalist tokens flip to a near-white edge over dark surfaces. */
+  --nb-ink: #f5f5f5;
+  --nb-accent: var(--color-sdc-red-400);
+  --nb-on-accent: #111827;
+  --nb-tint-yellow: #2a2410;
+  --nb-tint-red: #2a1519;
+  --nb-tint-blue: #12263a;
 
   --background: var(--bg);
   --foreground: var(--text);

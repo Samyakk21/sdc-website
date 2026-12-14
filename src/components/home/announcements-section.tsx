@@ -41,7 +41,8 @@ export function AnnouncementsSection({
                 <Card
                   as="a"
                   href="/events#announcements"
-                  className="group flex h-full flex-col p-6 transition-[transform] duration-150 ease-out motion-safe:hover:-translate-y-2 hover:border-secondary"
+                  interactive
+                  className="group flex h-full flex-col p-6"
                 >
                   <div className="flex flex-wrap items-center gap-2 min-w-0">
                     {announcement.pinned ? (

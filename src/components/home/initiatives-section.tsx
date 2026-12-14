@@ -31,7 +31,8 @@ export function InitiativesSection({ limit = 6 }: { limit?: number }) {
                 href={initiative.href ?? `/initiatives#${initiative.slug}`}
                 target={initiative.href ? "_blank" : undefined}
                 rel={initiative.href ? "noopener noreferrer" : undefined}
-                className="group flex h-full flex-col p-6 transition-[transform] duration-150 ease-out motion-safe:hover:-translate-y-2 hover:border-secondary"
+                interactive
+                className="group flex h-full flex-col p-6"
               >
                 <h3 className="text-lg font-semibold text-text">{initiative.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-text-muted">{initiative.description}</p>

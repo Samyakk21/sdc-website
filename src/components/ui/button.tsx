@@ -1,18 +1,18 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "outline" | "ghost";
+type Variant = "primary" | "secondary" | "outline" | "ghost" | "action";
 type Size = "sm" | "md" | "lg";
 
+// Shared neubrutalist button classes live in globals.css so raw <button>
+// submits can use the exact same language.
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "inline-flex items-center justify-center gap-2 rounded-full bg-primary font-medium text-on-primary transition-[transform,opacity] duration-150 ease-out hover:-translate-y-px hover:bg-primary-hover hover:ring-2 hover:ring-primary-soft hover:ring-offset-2 hover:ring-offset-bg active:translate-y-0 active:opacity-90",
-  secondary:
-    "inline-flex items-center justify-center gap-2 rounded-full border border-secondary bg-transparent font-medium text-secondary transition-[transform,opacity] duration-150 ease-out hover:-translate-y-px hover:bg-secondary-soft active:translate-y-0 active:opacity-90",
-  outline:
-    "inline-flex items-center justify-center gap-2 rounded-full border border-border bg-surface font-medium text-text transition-[transform,opacity] duration-150 ease-out hover:-translate-y-px hover:border-text-muted/40 hover:bg-surface-2 active:translate-y-0 active:opacity-90",
-  ghost:
-    "inline-flex items-center justify-center gap-2 rounded-full font-medium text-text transition-[transform,opacity] duration-150 ease-out hover:opacity-70 active:translate-y-0 active:opacity-60",
+  primary: "nb-btn nb-btn-primary",
+  secondary: "nb-btn nb-btn-secondary",
+  outline: "nb-btn nb-btn-outline",
+  ghost: "nb-btn nb-btn-ghost",
+  // Commit-style actions (Enroll, Save, Create…) bounce on hover/focus.
+  action: "nb-btn nb-btn-primary nb-bounce",
 };
 
 const sizeClasses: Record<Size, string> = {

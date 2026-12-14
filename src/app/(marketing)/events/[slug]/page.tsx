@@ -184,7 +184,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             {renderDescription(event.description)}
           </p>
 
-          <div className="mt-8 rounded-2xl border border-border bg-surface p-6 shadow-card">
+          <div className="nb-card mt-8 p-6">
             <ul className="space-y-4 text-sm text-text">
               <li className="flex items-start gap-3">
                 <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden />
@@ -222,7 +222,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         </div>
 
         <aside className="lg:col-span-1">
-          <div className="sticky top-24 rounded-2xl border border-border bg-surface-2 p-6 shadow-card">
+          <div className="nb-card sticky top-24 bg-surface-2 p-6">
             {panel}
 
             {track ? (

@@ -6,7 +6,7 @@ export function CtaBand() {
   return (
     <section className="bg-bg py-16 sm:py-20 reveal">
       <Container>
-        <div className="rounded-2xl border border-border bg-surface-2 px-6 py-12 text-center sm:px-12 sm:py-16">
+        <div className="nb-card bg-surface-2 px-6 py-12 text-center sm:px-12 sm:py-16">
           <h2 className="mx-auto max-w-2xl text-h2 font-bold leading-display tracking-display text-text sm:text-h1">
             Get involved towards development today!
           </h2>
@@ -22,7 +22,7 @@ export function CtaBand() {
               href="/initiatives"
               variant="outline"
               size="lg"
-              className="border-border text-text hover:border-secondary hover:bg-surface-2 hover:text-text"
+              className="justify-center sm:justify-start"
             >
               Explore opportunities
             </Button>

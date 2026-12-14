@@ -33,7 +33,7 @@ export default async function LoginPage({
   return (
     <Container className="flex justify-center py-20 sm:py-28">
       <div className="w-full max-w-md">
-        <div className="rounded-2xl border border-border bg-surface p-8 sm:p-10 shadow-card">
+        <div className="nb-card p-8 sm:p-10">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-lg font-bold text-on-primary">
             SDC
           </span>

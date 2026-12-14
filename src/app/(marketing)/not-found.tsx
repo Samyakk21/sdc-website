@@ -19,13 +19,13 @@ export default function NotFound() {
         <div className="mt-8 flex items-center gap-3">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-lg bg-primary px-5 py-2.5 text-sm font-medium text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover"
+            className="nb-btn nb-btn-primary px-5 py-2.5 text-sm"
           >
             Back to home
           </Link>
           <Link
             href="/events"
-            className="inline-flex items-center justify-center rounded-lg border border-border px-5 py-2.5 text-sm font-medium text-text transition-[border-color,background-color,color] duration-150 ease-out hover:border-primary hover:bg-surface-2 hover:text-text"
+            className="nb-btn nb-btn-outline px-5 py-2.5 text-sm"
           >
             Browse events
           </Link>

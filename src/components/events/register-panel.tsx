@@ -76,7 +76,7 @@ export function RegisterPanel({
           <button
             type="submit"
             disabled={registering || seatsFull}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-6 py-3 text-base font-medium text-on-primary transition-[background-color,opacity] duration-150 ease-out hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-60"
+            className="nb-btn nb-btn-primary nb-bounce mt-5 w-full px-6 py-3 text-base disabled:cursor-not-allowed disabled:opacity-60"
           >
             {registering ? "Registering…" : seatsFull ? "Fully booked" : "Register for this event"}
           </button>
@@ -106,7 +106,7 @@ export function RegisterPanel({
           <button
             type="submit"
             disabled={cancelling || !cancelable}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-status-cancelled bg-surface-2 px-6 py-3 text-base font-medium text-status-cancelled transition-[background-color,border-color,color] duration-150 ease-out hover:bg-status-cancelled-soft disabled:cursor-not-allowed disabled:opacity-50"
+            className="nb-btn nb-btn-danger mt-5 w-full px-6 py-3 text-base disabled:cursor-not-allowed disabled:opacity-50"
           >
             {cancelling ? "Cancelling…" : "Cancel registration"}
           </button>

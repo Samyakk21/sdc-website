@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Mail } from "lucide-react";
 
 import type { TeamMember } from "@/lib/types";
+import { Card } from "@/components/ui/card";
 
 function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -28,25 +29,29 @@ export function TeamCard({ member }: { member: TeamMember }) {
   const isLead = member.lead ?? false;
   const hasImage = Boolean(member.image && member.image.trim());
   const nameInitials = initials(member.name);
-  const dia = isLead ? 48 : 28; // lead tile image diameter (rem-scale via classes)
   const imageClass = `object-cover ${isLead ? "duration-300 group-hover:scale-105" : ""}`;
+  const avatarClass = isLead
+    ? "h-40 w-40 sm:h-48 sm:w-48"
+    : "h-24 w-24 sm:h-36 sm:w-36";
 
   return (
-    <article
-      className={`group relative flex h-full flex-col items-center rounded-2xl border border-border bg-surface p-6 text-center shadow-card transition-[transform] duration-150 ease-out motion-safe:hover:-translate-y-2 ${
+    <Card
+      as="article"
+      className={`group relative flex h-full flex-col items-center p-6 pl-7 text-center ${
         isLead ? "py-8" : "py-6"
       }`}
     >
-      <div className="relative mx-auto mb-4 overflow-hidden rounded-full bg-surface-2 aspect-square">
+      <div
+        className={`relative mx-auto mb-4 shrink-0 overflow-hidden rounded-full bg-surface-2 aspect-square ${avatarClass}`}
+      >
         {hasImage ? (
           <Image
             src={member.image}
             alt={member.name}
             fill
-            sizes={isLead ? "(max-width: 640px) 160px, 192px" : "(max-width: 640px) 96px, 140px"}
+            sizes={isLead ? "(max-width: 640px) 160px, 192px" : "(max-width: 640px) 96px, 144px"}
             loading="lazy"
             className={imageClass}
-            style={{ width: `${dia}rem`, height: `${dia}rem` }}
           />
         ) : (
           // Initials avatar fallback when image is empty.
@@ -91,6 +96,6 @@ export function TeamCard({ member }: { member: TeamMember }) {
           ) : null}
         </div>
       ) : null}
-    </article>
+    </Card>
   );
 }

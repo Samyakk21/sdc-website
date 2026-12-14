@@ -86,7 +86,7 @@ export default async function TrackPage({ params }: PageProps<"/cotm/[slug]">) {
             <h2 className="mt-10 text-lg font-semibold text-text">Timeline</h2>
             <ol className="mt-4 space-y-4">
               {track.timeline.map((entry, index) => (
-                <li key={entry.week} className="flex items-start gap-4 rounded-xl border border-border bg-surface shadow-card p-5">
+                <li key={entry.week} className="nb-card flex items-start gap-4 p-5">
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
                     {index + 1}
                   </span>
@@ -102,12 +102,12 @@ export default async function TrackPage({ params }: PageProps<"/cotm/[slug]">) {
 
           <aside className="lg:col-span-1">
             <div className="sticky top-24 space-y-6">
-              <div className="rounded-xl border border-border bg-surface-2 p-6">
+              <div className="nb-card bg-surface-2 p-6">
                 <h2 className="text-lg font-semibold text-text">Join this track</h2>
                 <p className="mt-2 text-sm leading-relaxed text-text-muted">
                   Enroll to follow your progress across the month's events.
                 </p>
-                <Button href="/login" className="mt-5 w-full" size="lg">
+                <Button href="/login" variant="action" className="mt-5 w-full" size="lg">
                   Enroll in this track
                   <ArrowRight className="h-4 w-4" aria-hidden />
                 </Button>
@@ -117,7 +117,7 @@ export default async function TrackPage({ params }: PageProps<"/cotm/[slug]">) {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-border bg-surface-2 p-6">
+              <div className="nb-card bg-surface-2 p-6">
                 <h2 className="text-lg font-semibold text-text">Your journey so far</h2>
                 <p className="mt-2 text-sm leading-relaxed text-text-muted">
                   Enroll to unlock progress tracking for this track.

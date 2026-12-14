@@ -28,10 +28,7 @@ export function AboutSection() {
         />
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <h2 className="text-h2 font-bold leading-display tracking-display text-text">
-              Who we are
-            </h2>
-            <p className="mt-4 body-copy">{aboutStatement}</p>
+            <p className="body-copy">{aboutStatement}</p>
           </div>
           <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
             {aboutHighlights.map((highlight, index) => {
@@ -41,7 +38,8 @@ export function AboutSection() {
                   <Card
                     as="a"
                     href="/about"
-                    className="group flex h-full flex-col p-6 transition-[transform] duration-150 ease-out motion-safe:hover:-translate-y-2 hover:border-secondary"
+                    interactive
+                    className="group flex h-full flex-col p-6"
                   >
                     <span
                       className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary-soft text-secondary shrink-0"
