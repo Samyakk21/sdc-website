@@ -1,5 +1,5 @@
 # SDC Website — Project State
-**Last Updated:** 2026-11-14
+**Last Updated:** 2026-11-18
 
 ## Project Overview
 - **Project Name:** SDC Website
@@ -238,6 +238,82 @@ _Update 2026-11-03: the user confirmed real Google sign-in and a register/cancel
 - **Two-account session isolation check (2026-11-14):** signed in a super admin and a temporary student account in two isolated headless Chrome contexts, then requested `/`, `/team`, `/events`, `/opportunities`, `/resources`, `/dashboard` and `/admin` in both orders (A→B and B→A), both with curl and in the browsers. Every response and rendered page carried only its own session name; the sole cross-account occurrence was the public contributor name on an opportunity card that account A had posted. `/admin` redirected the student to `/`. Temporary account deleted and minted sessions revoked (`scope=local`).
 
 - **Partial prefetching (2026-11-06):** enabled `partialPrefetching` alongside Cache Components. Visible links now share one App Shell prefetch per route; the static shell is cached client-side per session when a route reads cookies. Production deploy verified for page responses; a real click-through test still needs a browser.
+
+## Restyle (branch `restyle/site`, forked from `main` on 2026-11-17)
+
+**Standing rules:** `RESTYLE_RULES.md` (hard rules, design direction, checkpoint, per-task checks). Consult it before every restyle task. Task 1 was approved on 2026-11-18 with two changes (status-badge icons + cancelled treatment, primary-button hover cue); work then continued with Tasks 2–5.
+
+- **Task 1 — Tokens + checkpoint (2026-11-17–18):**
+  - `src/app/globals.css`: added theme-independent raw palettes (`--color-sdc-red-*`, `--color-sdc-blue-*`, sampled from the logo) in `@theme`. Roles now swap through semantic tokens (`--bg`, `--surface`, `--surface-2`, `--border`, `--text`, `--text-muted`, `--primary`, `--primary-hover`, `--primary-text`, `--primary-soft`, `--secondary`, `--secondary-soft`, `--on-primary`) defined in `:root` / `.dark` and exposed through `@theme inline`. Light = red primary / blue secondary; dark = blue primary / red secondary. Status colours (open, closing soon, concluded, cancelled) have separate text + soft tokens so brand red is never the only error signal.
+  - `scripts/check-contrast.mjs` parses the CSS and checks every text/background token pair in both themes (body 4.5:1, large text 3:1). All pairs pass on the supplied starting values; the tightest is `on-primary` on `primary` in dark at 4.87:1 (light 5.16:1). No value needed adjustment.
+  - Added fluid `clamp()` type scale (`text-display`, `text-h1`–`text-h3`, 700–800 weight, -0.03em tracking, 1.05 leading), Geist Mono `.eyebrow` with coloured dot, `.body-copy` measure, `shadow-card` (one low-opacity soft shadow, separately tuned for dark), and a global reduced-motion safety net in CSS. Kept Geist Mono because the eyebrow now uses it.
+  - Migrated `Button` and `Badge` to semantic tokens: pill buttons, hairline borders, `rounded-2xl`-style cards in the checkpoint, and four semantic status badge tones. Legacy badge tones remain for unmigrated callers.
+  - **Legacy bridge:** the old `.dark` brand/ink remaps and `.dark .bg-white` overrides stay in place until each component migrates, per the rules. They are marked TEMPORARY in `globals.css` and must be deleted component by component. This is the only remaining place where the old class names change palette by theme.
+  - Checkpoint: new static, noindex route `/restyle-checkpoint` renders raw + semantic swatches, buttons, badges and a card side by side in forced light (`.theme-light`) and dark (`.dark`) panels. Screenshot: `/tmp/opencode/checkpoint-full.png`. Computed-style checks confirm light primary `#d71a2b`, dark primary `#1f74bf`, neutral surfaces, 16px card radius, pill buttons and Geist Mono eyebrows in both themes.
+  - Tooling: ESLint now ignores `.kilo/**` local agent worktrees (they are git-excluded but were being linted, producing 3,636 pre-existing errors/warnings). Verified `npx tsc --noEmit` clean, `npm run lint` with only 2 pre-existing unused-`Button` warnings in admin forms, and `npm run build` green (28 static pages, `/restyle-checkpoint` fully static). No new runtime dependencies; Lighthouse/Chrome installed outside the repo in `/tmp/opencode/lh-tools`.
+  - Lighthouse mobile (median of 3 local production runs, main baseline built from `main` in `/tmp/opencode/lh-baseline`): FCP/LCP — `/` 0.93/0.93 s vs main 0.93/0.93 s (Δ 0.00 s); `/events` 0.91/0.91 s vs 0.91/0.91 s (Δ +0.01 s); `/team` 0.92/0.92 s vs 0.91/0.91 s (Δ +0.01 s); `/opportunities` 0.91/0.91 s vs 0.91/0.91 s (Δ +0.01 s). CLS 0.000 on all four routes. Against the user's last deployed figures (home ≈ 0.96 s, `/events` ≈ 0.93 s) the local runs are 0.02–0.03 s faster, with no regression over 0.1 s. Tooling installed outside the repo (`/tmp/opencode/lh-tools`); no runtime dependencies added.
+  - **Approval changes (same commit):** status tones (`open`, `closing`, `concluded`, `cancelled`) always render a Lucide icon; brand/category badges stay soft-tint text only. Cancelled uses a dashed border in its own status colour rather than a soft tint, and cancelled event cards strike through the title. Badge text is at least 12 px. Primary buttons now also lift `-1px` and gain a `--primary-soft` ring on hover, keeping the darker hover fill; active state uses `opacity: 0.9`. `scripts/check-contrast.mjs` now also checks hover fills, composited active-opacity text/fill pairs, the focus ring, muted text on `--surface-2` and secondary on all neutral surfaces. All pairs pass; tightest active state is 4.56:1 (dark).
+- **Tasks 2 + 3 — Signature elements + UI primitives (2026-11-18):**
+  - `SectionHeading` renders a 48×4 px two-tone accent bar (half `--primary`, half `--secondary`) under the heading, pure CSS. `SectionHeader` accepts a `divider` flag; `.section-divider` is a 1px hairline. The optional isometric-cube SVG pattern was deliberately skipped — it is not required and would add CSS bytes/compositing for decoration.
+  - Migrated `Button`, `Badge`, `Container`, `SectionHeading`, `Card`, links, focus rings and `ThemeToggle`. Primary is filled `--primary` with darker hover, lift and soft ring; secondary is outlined `--secondary`; ghost is text only with an opacity hover. All transitions are `transform`/`opacity` only. The global focus ring is 2px `--primary-text` with a 2px offset and passes 3:1 on both neutral surfaces. `.text-link` uses primary tokens; eyebrows use secondary dots; card hover borders use secondary. The theme toggle track uses `--primary` (solid in dark, low-opacity tint in light) instead of the old generic blue.
+  - New `src/components/ui/card.tsx` is the shared 16px-radius / hairline-border / single-soft-shadow surface. `EventCard` now uses it, with secondary stat tiles/icons, muted copy, no animated box-shadow, and a `text-link` detail cue. The legacy `.dark` bridge remains for unmigrated components.
+  - Verified: contrast script all pairs pass; `npx tsc --noEmit` clean; `npm run lint` only the 2 pre-existing unused-`Button` warnings; `npm run build` green. Lighthouse mobile (median of 3, same `main` baseline): `/` FCP/LCP 0.91/0.91 s (Δ -0.02 s), `/events` 0.91/0.91 s (Δ 0.00 s), `/team` 0.91/0.91 s (Δ 0.00 s), `/opportunities` 0.90/0.90 s (Δ -0.01 s). CLS 0.000 on all four routes. No new runtime dependencies.
+- **Task 4 — Navbar (2026-11-18):**
+  - `src/components/layout/navbar.tsx` now uses `border-border bg-surface` (no blur) for the sticky header and mobile panel. Active desktop/mobile links get a 2px `after:` underline in `--primary`; active text uses `--primary-text`. Session avatar/dashboard chips use `primary-soft`/`primary-text`; Sign In and mobile Dashboard are pill buttons on `--primary`. `Brand` text moved to `--text`/`--text-muted` while the logo chip stays white in both themes. The `xl` breakpoint and the Suspense-wrapped session slot in the root layout are unchanged.
+  - Admin signed-in check: a temporary Supabase magic-link session was injected into headless Chrome for `aarushi25@iiserb.ac.in` (admin). At both 1280 px and 1366 px, in light and dark: the Admin link is visible, all 8 links fit on one 64px row, horizontal overflow is 0, brand/link/controls gaps are 16px, header background is `rgb(255,255,255)` / `rgb(23,26,32)` with a 1px `--border` hairline and `backdrop-filter: none`, and the active Events underline is 2px (`#d71a2b` light, `#1f74bf` dark). Screenshots: `/tmp/opencode/nav-admin-{1280,1366}-{light,dark}.png`. No auth code, cache tags or `proxy.ts` touched.
+  - Checks green: contrast script, `npx tsc --noEmit`, lint (same 2 pre-existing warnings), `npm run build`. Lighthouse mobile after a warm production restart: `/` 0.91/0.91 s, `/events` 0.91/0.91 s, `/team` 0.91/0.91 s, `/opportunities` 0.91/0.91 s FCP/LCP; CLS 0.000. All deltas vs `main` ≤ 0.02 s. Note: the first two `/team` audits immediately after a cold server restart showed 2.65 s and 2.06 s LCP; 6 subsequent warm runs were all 0.91 s, so this was cold-start image/JIT cost, not a nav regression.
+- **Task 5 — Hero (2026-11-18, stop point; follow-up completed 2026-11-19):**
+  - `src/components/home/hero.tsx` now sits on neutral `--bg` (no light pink gradient, no dark navy gradient/hard-coded `#1b1e25`). The highlighted headline words use `--primary-text` instead of a gradient/transparent-text clip; body copy uses `.body-copy` + `--text-muted`, the eyebrow pill uses `--surface`/`--border`, and the logo chip stays white in both themes with a `--secondary-soft` ring and `shadow-card`. The blurred gradient halo is gone (no large `blur()`), and the LCP text/logo are static — no animation, fade or reveal.
+  - Follow-up: mobile eyebrow is one line (`SDC · IISER Bhopal` on mobile, full text above); mobile CTAs stack; "Building Tomorrow’s" fits on one desktop line at 1440 px without changing font size (`--text-hero: clamp(3.5rem, 2.6rem + 2vw, 4rem)`). Halo replaced with a static conic-gradient ring using raw SDC palette tokens (`--color-sdc-red-500` / `--color-sdc-blue-700` / `--color-sdc-red-700`) around the white logo disc. Theme-aware inline SVG isometric-cube pattern (light) / faint dot grid (dark) behind the logo side only, masked to fade toward the headline, never behind it. 2–3 static fact chips (desktop only, hidden below md) with real numbers from existing content (`initiatives.length`, `aboutHighlights.length`) each with an icon. Hand-drawn SVG underline beneath "Leaders" in `--secondary`. Primary button arrow shifts right on hover (`transform` only, `motion-safe:` gated, disabled under reduced motion).
+  - `<h1>` confirmed as the LCP element at both 390 px and 1440 px (logo resized to h-48..h-56 so text wins).
+  - Added `src/components/ui/hero-fact-chip.tsx` (server component, secondary-soft icon + mono numeral label).
+  - Final Lighthouse mobile (median of 3, warm): `/` 0.91/0.91 s, `/events` 0.91/0.91 s, `/team` 0.92/0.92 s, `/opportunities` 0.91/0.91 s FCP/LCP; CLS 0.000. Deltas vs `main` ≤ 0.02 s, no regression over 0.1 s. Contrast script all pairs pass; `npx tsc --noEmit` clean; lint only the 2 pre-existing warnings; build green.
+  - Screenshots captured earlier: `/tmp/opencode/hero-390-light.png`, `/tmp/opencode/hero-390-dark.png`, `/tmp/opencode/hero-1440-light.png`, `/tmp/opencode/hero-1440-dark.png`. (Post-follow-up screenshot/Lighthouse re-run not possible in this session: the `/tmp/opencode/lh-tools` Chrome tooling was removed from the environment.)
+
+- **Task 6 — Home sections (2026-11-19):**
+  - Alternating `--bg`/`--surface`/`--surface-2` vertical rhythm; generous spacing; two-tone accent bar under each heading via `SectionHeader` `divider`.
+  - `EventsSection` stays inside its `Suspense boundary`; skeleton updated to match final card dimensions (`h-[22rem]` grid of 3).
+  - Icon tiles use `--secondary-soft` with `--secondary` icons (red/blue mix on the page).
+  - New `StatsStrip` with large mono numbers separated by hairlines (initiatives, tracks, resources counts from existing content data).
+
+- **Task 7 — Cards (2026-11-19):**
+  - Restyled `EventCard`, `OpportunityCard`, `ResourceCard` on the shared `Card` primitive (rounded-2xl, hairline `--border`, `bg-surface`, `shadow-card`).
+  - Clear hierarchy: status pills, mono numerals ("01", "02", "03") zero-padded on home cards, secondary stat tiles/icons, muted copy, `text-link` detail cues.
+  - 2–4 px hover lift (`transform` only, `motion-safe:` gated) with border shifting to `--secondary` on hover.
+  - Matching skeletons updated to the same dimensions (`events` page skeleton now a 3-card `h-[22rem]` grid; home `EventsSectionSkeleton` matches).
+  - Per-user state (`has_upvoted`) kept client-side in `OpportunityCard`, out of anything cached.
+  - Contrast script, `npx tsc --noEmit`, lint (2 pre-existing warnings only), `npm run build` all green.
+
+- **Task 8 — Team page (2026-11-19):**
+  - `TeamCard` restyled: leads get a larger tile, members a compact one. Circular crop with `aspect-square` + `rounded-full`.
+  - Initials avatar fallback when image is empty (`initials()` helper, font-mono).
+  - Fixed Dhani's empty image path (`/images/team/` → `""`) so the initials avatar renders.
+  - Images below the fold use `loading="lazy"` with accurate `sizes`; lead/member image diameters differ (48 vs 28 rem).
+  - Semantic tokens throughout (`bg-surface`, `--border`, `--text`, `--text-muted`, `--primary-text`); no hard-coded `bg-white`/`text-slate-*`. Social pills use `--secondary` hover.
+  - Added optional `lead` field to `TeamMember` type; leads marked in `src/lib/content/team.ts`.
+  - `npx tsc --noEmit`, lint, `npm run build` green. Lighthouse re-run possible again (tooling rebuilt in `/tmp/opencode/lh-tools`): see Task 9/10 results below.
+
+- **Task 9 — Event detail + opportunities (2026-11-19):**
+  - Event detail page (`src/app/(marketing)/events/[slug]/page.tsx`) migrated from hard-coded `text-slate-*`/`bg-slate-*`/`border-slate-*`/`text-brand-*`/`bg-brand-*` to semantic tokens (`--text`, `--text-muted`, `--text-secondary`, `--border`, `--surface`, `--surface-2`, `shadow-card`); description links use `.text-link`; "Career of the Month" badge uses `tone="brand"`.
+  - Register panel migrated: success/error messages use `--status-open`/`--status-cancelled` soft tokens with matching icons; register button uses `--primary`/`--on-primary`/`--primary-hover`; cancel button uses `--status-cancelled` border/text on `--surface-2`.
+  - Opportunity board migrated: neutral `--surface-2` banner (static `blur-3xl` blob removed), `--primary` share buttons, `--secondary-soft`/brand pills, filter chips and inputs on `--surface`/`--border`/`--text` with `--primary` focus, tag/filter chips use `--primary` active / `--surface-2` inactive.
+  - `npx tsc --noEmit`, lint (2 pre-existing warnings only), `npm run build`, contrast script all green.
+
+- **Task 10 — Footer, CTA, empty states (2026-11-19):**
+  - Footer migrated from `bg-ink-950`/`text-slate-*`/`bg-white` to `--surface-2`/`--text`/`--text-muted`/`--border`; nav headings use `--secondary`; links use `--text-muted`→`--primary-text` hover; white logo chip kept (per rules); divider uses `--border`.
+  - EmptyState migrated to `--surface-2`/`--border`/`--text`/`--text-muted`/`--secondary` icon, `rounded-2xl`.
+  - CTA band (restyled in Task 6) confirmed on semantic tokens.
+  - `npx tsc --noEmit`, lint (2 pre-existing warnings only), `npm run build`, contrast script all green.
+
+- **Verification after Task 10 (Lighthouse, median of 3, mobile, local production build):**
+  - `/` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<h1>` (hero headline) ✓
+  - `/events` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<p>` header description (`text-text-muted`)
+  - `/team` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<p>` header description (`text-text-muted`)
+  - `/opportunities` FCP 0.91s / LCP 0.91s / CLS 0.000 — LCP element `<p>` header description (`text-text-muted`)
+  - No regression over 0.1s vs agreed baseline (home ≈ 0.96s, /events ≈ 0.93s); all ≈ 0.91s. CLS 0.000 everywhere.
+
+- **Checkpoint removal (2026-11-19):**
+  - Removed `/restyle-checkpoint` (`src/app/restyle-checkpoint/page.tsx`) before any merge to `main`. Working tree clean on `restyle/site`; nothing pushed or merged.
 
 ## Performance & Polish Roadmap (2026-10-29)
 

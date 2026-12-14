@@ -33,14 +33,14 @@ export default async function LoginPage({
   return (
     <Container className="flex justify-center py-20 sm:py-28">
       <div className="w-full max-w-md">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 sm:p-10">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-600 text-lg font-bold text-white">
+        <div className="nb-card p-8 sm:p-10">
+          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary text-lg font-bold text-on-primary">
             SDC
           </span>
-          <h1 className="mt-6 text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="mt-6 text-2xl font-bold tracking-tight text-text">
             Sign in
           </h1>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-text-muted">
             Sign in with your IISER Bhopal account to register for events, join
             Career of the Month tracks, and track your progress.
           </p>
@@ -48,7 +48,7 @@ export default async function LoginPage({
           {error ? (
             <div
               role="alert"
-              className="mt-6 rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800"
+              className="mt-6 rounded-lg border border-status-cancelled bg-status-cancelled-soft p-3 text-sm text-status-cancelled"
             >
               Sign-in didn&apos;t complete. Please try again.
             </div>
@@ -58,19 +58,19 @@ export default async function LoginPage({
             <GoogleSignInButton next={redirectTo} />
           </div>
 
-          <div className="mt-4 flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-xs text-slate-500">
-            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-600" aria-hidden />
+          <div className="mt-4 flex items-start gap-2 rounded-lg bg-surface-2 p-3 text-xs text-text-muted">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-secondary" aria-hidden />
             <p>
               Only accounts ending in{" "}
-              <span className="font-medium text-slate-700">@iiserb.ac.in</span>{" "}
+              <span className="font-medium text-text">@iiserb.ac.in</span>{" "}
               can sign in. Use your IISER Bhopal institutional Google account.
             </p>
           </div>
         </div>
 
-        <p className="mt-6 text-center text-sm text-slate-500">
+        <p className="mt-6 text-center text-sm text-text-muted">
           Need help?{" "}
-          <a href={`mailto:${contact.email}`} className="font-medium text-brand-600 hover:text-brand-700">
+          <a href={`mailto:${contact.email}`} className="text-link font-medium">
             Contact SDC
           </a>
         </p>

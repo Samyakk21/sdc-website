@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Mail } from "lucide-react";
 
 import type { TeamMember } from "@/lib/types";
+import { Card } from "@/components/ui/card";
 
 function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
   return (
@@ -11,29 +12,65 @@ function LinkedInIcon({ className = "h-4 w-4" }: { className?: string }) {
   );
 }
 
-const linkClass = "flex h-9 w-9 items-center justify-center rounded-lg bg-slate-100 text-slate-600 transition-colors hover:bg-brand-600 hover:text-white";
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .map((part) => part[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+/** Social link pill using surface/secondary tokens — no hard-coded slate/brand. */
+const linkClass =
+  "flex h-9 w-9 items-center justify-center rounded-lg bg-surface-2 border border-border text-text transition-[background-color,border-color,color] duration-150 ease-out hover:bg-secondary hover:text-on-secondary hover:border-secondary";
 
 export function TeamCard({ member }: { member: TeamMember }) {
+  const isLead = member.lead ?? false;
+  const hasImage = Boolean(member.image && member.image.trim());
+  const nameInitials = initials(member.name);
+  const imageClass = `object-cover ${isLead ? "duration-300 group-hover:scale-105" : ""}`;
+  const avatarClass = isLead
+    ? "h-40 w-40 sm:h-48 sm:w-48"
+    : "h-24 w-24 sm:h-36 sm:w-36";
+
   return (
-    <article className="group relative flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 text-center transition-shadow hover:shadow-md">
-      <div className="relative mx-auto mb-4 h-28 w-28 overflow-hidden rounded-full bg-slate-200">
-        <Image
-          src={member.image}
-          alt={member.name}
-          fill
-          sizes="112px"
-          className="object-cover transition-transform duration-300 group-hover:scale-110"
-        />
+    <Card
+      as="article"
+      className={`group relative flex h-full flex-col items-center p-6 pl-7 text-center ${
+        isLead ? "py-8" : "py-6"
+      }`}
+    >
+      <div
+        className={`relative mx-auto mb-4 shrink-0 overflow-hidden rounded-full bg-surface-2 aspect-square ${avatarClass}`}
+      >
+        {hasImage ? (
+          <Image
+            src={member.image}
+            alt={member.name}
+            fill
+            sizes={isLead ? "(max-width: 640px) 160px, 192px" : "(max-width: 640px) 96px, 144px"}
+            loading="lazy"
+            className={imageClass}
+          />
+        ) : (
+          // Initials avatar fallback when image is empty.
+          <div className="flex h-full w-full items-center justify-center rounded-full bg-border text-text font-mono font-bold text-[10px] sm:text-[12px]">
+            {nameInitials}
+          </div>
+        )}
       </div>
 
-      <h3 className="text-base font-semibold text-slate-900">{member.name}</h3>
-      <p className="mt-1 text-sm font-medium text-brand-600">{member.role}</p>
+      <h3 className={`mb-1 ${isLead ? "text-lg" : "text-base"} font-semibold text-text`}>
+        {member.name}
+      </h3>
+      <p className={`mt-1 text-xs sm:text-sm ${isLead ? "text-primary-text" : "text-muted"}`}>
+        {member.role}
+      </p>
 
       {member.quote ? (
-        <p className="mt-3 flex-1 text-sm italic leading-relaxed text-slate-600">“{member.quote}”</p>
-      ) : (
-        <div className="flex-1" />
-      )}
+        <p className="mt-3 flex-1 text-sm italic leading-relaxed text-text-muted">{`“${member.quote}”`}</p>
+      ) : null}
 
       {member.linkedin || member.email ? (
         <div className="mt-4 flex items-center justify-center gap-2">
@@ -59,6 +96,6 @@ export function TeamCard({ member }: { member: TeamMember }) {
           ) : null}
         </div>
       ) : null}
-    </article>
+    </Card>
   );
 }

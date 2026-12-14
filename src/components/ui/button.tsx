@@ -1,23 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 
-type Variant = "primary" | "secondary" | "outline" | "ghost";
+type Variant = "primary" | "secondary" | "outline" | "ghost" | "action";
 type Size = "sm" | "md" | "lg";
 
+// Shared neubrutalist button classes live in globals.css so raw <button>
+// submits can use the exact same language.
 const variantClasses: Record<Variant, string> = {
-  primary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 font-medium text-white transition-colors hover:bg-brand-700",
-  secondary:
-    "inline-flex items-center justify-center gap-2 rounded-lg bg-ink-900 font-medium text-white transition-colors hover:bg-ink-800",
-  outline:
-    "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white font-medium text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50",
-  ghost:
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium text-slate-700 transition-colors hover:bg-slate-100",
+  primary: "nb-btn nb-btn-primary",
+  secondary: "nb-btn nb-btn-secondary",
+  outline: "nb-btn nb-btn-outline",
+  ghost: "nb-btn nb-btn-ghost",
+  // Commit-style actions (Enroll, Save, Create…) bounce on hover/focus.
+  action: "nb-btn nb-btn-primary nb-bounce",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "px-3 py-1.5 text-sm",
-  md: "px-4 py-2.5 text-sm",
+  sm: "px-3.5 py-1.5 text-sm",
+  md: "px-5 py-2.5 text-sm",
   lg: "px-6 py-3 text-base",
 };
 

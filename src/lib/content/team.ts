@@ -14,6 +14,7 @@ export const teamGroups: TeamGroup[] = [
       t("Dr. Biswajit Patra", "Faculty Advisor", "/images/team/Biswajitp.jpg", {
         quote: "Providing academic guidance and strategic direction to SDC.",
         email: "biswajitpatra@iiserb.ac.in",
+        lead: true,
       }),
     ],
   },
@@ -24,11 +25,13 @@ export const teamGroups: TeamGroup[] = [
         quote: "",
         linkedin: "https://www.linkedin.com/in/sid-raman/",
         email: "manas22@iiserb.ac.in",
+        lead: true,
       }),
-      t("Dhani", "Student Advisor", "/images/team/", {
+      t("Dhani", "Student Advisor", "", {
         quote: "",
         linkedin: "",
         email: "manas22@iiserb.ac.in",
+        lead: true,
       }),
     ],
   },
@@ -39,6 +42,7 @@ export const teamGroups: TeamGroup[] = [
         quote: "Give yourself a pat on your back whenever you do good.",
         linkedin: "https://www.linkedin.com/in/karthikmattupalli/",
         email: "mattupalli24@iiserb.ac.in",
+        lead: true,
       }),
     ],
   },

@@ -5,8 +5,8 @@ export const siteDescription =
 
 export const contact = {
   email: "sdc@iiserb.ac.in",
-  phone: "+91 79907 63453",
-  secretary: "Mr. Shlok Saraf",
+  phone: "+91 733 759 3056",
+  secretary: "Mr. Mattupalli Karthik",
   addressLines: ["SDC Room, 1st Floor, Mess 3", "IISER Bhopal, India"],
   institute: "Indian Institute of Science Education and Research Bhopal",
 };

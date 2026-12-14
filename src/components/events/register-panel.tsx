@@ -17,8 +17,8 @@ function Message({ state }: { state: RegistrationState }) {
       role="status"
       className={`mt-4 rounded-lg px-3 py-2 text-sm ${
         isError
-          ? "border border-red-200 bg-red-50 text-red-700"
-          : "border border-green-200 bg-green-50 text-green-700"
+          ? "border border-status-cancelled bg-status-cancelled-soft text-status-cancelled"
+          : "border border-status-open bg-status-open-soft text-status-open"
       }`}
     >
       {state.message}
@@ -51,16 +51,16 @@ export function RegisterPanel({
     <div>
       {mode === "register" ? (
         <form action={registerAction}>
-          <h2 className="text-lg font-semibold text-slate-900">Registration open</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <h2 className="text-lg font-semibold text-text">Registration open</h2>
+          <p className="mt-2 text-sm leading-relaxed text-text-muted">
             Sign in with your IISER Bhopal account to grab your seat.
           </p>
 
-          <div className="mt-4 flex items-center gap-2 text-sm text-slate-600">
-            <Users className="h-4 w-4 shrink-0 text-slate-400" aria-hidden />
+          <div className="mt-4 flex items-center gap-2 text-sm text-text-muted">
+            <Users className="h-4 w-4 shrink-0 text-secondary" aria-hidden />
             {capacity != null ? (
               <span>
-                <span className="font-medium text-slate-900">{seatsFilled}</span> of{" "}
+                <span className="font-medium text-text">{seatsFilled}</span> of{" "}
                 {capacity} seats filled
               </span>
             ) : (
@@ -69,14 +69,14 @@ export function RegisterPanel({
           </div>
 
           {deadlineLabel ? (
-            <p className="mt-2 text-xs text-slate-500">Closes {deadlineLabel}.</p>
+            <p className="mt-2 text-xs text-text-muted">Closes {deadlineLabel}.</p>
           ) : null}
 
           <input type="hidden" name="slug" value={slug} />
           <button
             type="submit"
             disabled={registering || seatsFull}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 text-base font-medium text-white transition-colors hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="nb-btn nb-btn-primary nb-bounce mt-5 w-full px-6 py-3 text-base disabled:cursor-not-allowed disabled:opacity-60"
           >
             {registering ? "Registering…" : seatsFull ? "Fully booked" : "Register for this event"}
           </button>
@@ -84,20 +84,20 @@ export function RegisterPanel({
         </form>
       ) : (
         <form action={cancelAction}>
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-            <CheckCircle2 className="h-5 w-5 text-green-600" aria-hidden />
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-text">
+            <CheckCircle2 className="h-5 w-5 text-status-open" aria-hidden />
             You're registered
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <p className="mt-2 text-sm leading-relaxed text-text-muted">
             We've got your seat. See you at the event!
           </p>
 
           {cancelable ? (
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-text-muted">
               You can cancel until {deadlineLabel}. No questions asked.
             </p>
           ) : (
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-xs text-text-muted">
               The deadline to cancel this registration has passed.
             </p>
           )}
@@ -106,7 +106,7 @@ export function RegisterPanel({
           <button
             type="submit"
             disabled={cancelling || !cancelable}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 px-6 py-3 text-base font-medium text-red-600 transition-colors hover:border-red-600 hover:bg-red-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-50"
+            className="nb-btn nb-btn-danger mt-5 w-full px-6 py-3 text-base disabled:cursor-not-allowed disabled:opacity-50"
           >
             {cancelling ? "Cancelling…" : "Cancel registration"}
           </button>

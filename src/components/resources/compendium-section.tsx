@@ -2,6 +2,7 @@ import { ArrowUpRight, BookOpenText, CheckCircle2, Info } from "lucide-react";
 
 import { Container } from "@/components/ui/container";
 import { SectionHeading } from "@/components/ui/section-heading";
+import { Card } from "@/components/ui/card";
 import {
   compendiumHighlights,
   compendiumNote,
@@ -24,7 +25,7 @@ export function CompendiumSection({ compendiums }: { compendiums: Compendium[] }
         <ul className="mt-10 grid gap-6 sm:grid-cols-2">
           {compendiums.map((compendium) => (
             <li key={compendium.slug}>
-              <article className="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md">
+              <Card as="article" className="flex h-full flex-col p-6">
                 <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-600">
                   <BookOpenText className="h-5 w-5" aria-hidden />
                 </span>
@@ -39,12 +40,12 @@ export function CompendiumSection({ compendiums }: { compendiums: Compendium[] }
                   Open compendium
                   <ArrowUpRight className="h-4 w-4" aria-hidden />
                 </a>
-              </article>
+              </Card>
             </li>
           ))}
         </ul>
 
-        <div className="mt-10 rounded-xl bg-slate-50 p-6 sm:p-8">
+        <div className="nb-card nb-tint-blue mt-10 p-6 sm:p-8">
           <h3 className="text-base font-semibold text-slate-900">What&apos;s inside the compendiums?</h3>
           <ul className="mt-4 grid gap-4 sm:grid-cols-3">
             {compendiumHighlights.map((highlight) => (
@@ -64,7 +65,7 @@ export function CompendiumSection({ compendiums }: { compendiums: Compendium[] }
           </p>
         </div>
 
-        <div className="mt-6 flex gap-3 rounded-xl border border-amber-200 bg-amber-50 p-4 sm:p-5">
+        <div className="nb-card nb-tint-red mt-6 flex gap-3 p-4 sm:p-5">
           <Info className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" aria-hidden />
           <p className="text-sm leading-relaxed text-amber-900">{compendiumNote}</p>
         </div>

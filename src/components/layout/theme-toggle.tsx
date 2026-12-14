@@ -60,13 +60,13 @@ export function ThemeToggle() {
       aria-checked={dark}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
       onClick={toggle}
-      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors ${
-        dark ? "bg-brand-600" : "bg-slate-200"
+      className={`relative inline-flex h-6 w-11 shrink-0 items-center rounded-full ring-1 ring-inset ring-border ${
+        dark ? "bg-primary" : "bg-primary/20"
       }`}
     >
       <span
         aria-hidden
-        className={`absolute left-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-[#f8fafc] text-[#334155] shadow transition-transform ${
+        className={`absolute left-0.5 top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-surface text-text shadow-card transition-transform duration-150 ease-out ${
           dark ? "translate-x-5" : "translate-x-0"
         }`}
       >

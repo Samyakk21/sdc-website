@@ -3,7 +3,6 @@
 import { useActionState, useState } from "react";
 import { useRouter } from "next/navigation";
 
-import { Button } from "@/components/ui/button";
 import {
   createResource,
   updateResource,
@@ -187,7 +186,7 @@ export function ResourceForm({ mode, id, initial }: ResourceFormProps) {
         <button
           type="submit"
           disabled={isPending}
-          className={`inline-flex items-center justify-center gap-2 rounded-lg bg-brand-600 px-6 py-3 text-base font-medium text-white transition-colors hover:bg-brand-700 disabled:opacity-60 disabled:cursor-not-allowed w-full sm:w-auto ${isPending ? "opacity-80" : ""}`}
+          className={`nb-btn nb-btn-primary nb-bounce px-6 py-3 text-base disabled:opacity-60 disabled:cursor-not-allowed w-full sm:w-auto ${isPending ? "opacity-80" : ""}`}
         >
           {isPending ? "Saving…" : isEdit ? "Update resource" : "Create resource"}
         </button>
@@ -195,7 +194,7 @@ export function ResourceForm({ mode, id, initial }: ResourceFormProps) {
           type="button"
           onClick={() => router.push("/admin/resources")}
           disabled={isPending}
-          className={`inline-flex items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:border-slate-400 hover:bg-slate-50 disabled:opacity-60 disabled:cursor-not-allowed ${isPending ? "opacity-80" : ""}`}
+          className={`nb-btn nb-btn-outline px-4 py-2.5 text-sm disabled:opacity-60 disabled:cursor-not-allowed ${isPending ? "opacity-80" : ""}`}
         >
           Cancel
         </button>

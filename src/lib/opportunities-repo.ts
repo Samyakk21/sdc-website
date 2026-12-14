@@ -147,3 +147,17 @@ export async function listOpportunities(
     status: board.status,
   };
 }
+
+/**
+ * Newest opportunities for the home page preview.
+ *
+ * Deliberately reuses `fetchOpportunityRows` so it inherits the exact same
+ * visibility rules, ordering (created_at desc) and 1-minute revalidation as the
+ * full board — no second query and no duplicated filtering. Returns an empty
+ * list when the board is unavailable so the caller can render a soft message.
+ */
+export async function listRecentOpportunities(limit = 3): Promise<Opportunity[]> {
+  const board = await fetchOpportunityRows();
+  if (board.status !== "ready") return [];
+  return board.opportunities.slice(0, limit);
+}

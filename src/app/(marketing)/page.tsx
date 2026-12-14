@@ -7,8 +7,13 @@ import { InitiativesSection } from "@/components/home/initiatives-section";
 import { EventsSection, EventsSectionSkeleton } from "@/components/home/events-section";
 import { CotMSection } from "@/components/home/cotm-section";
 import { ResourcesSection } from "@/components/home/resources-section";
+import {
+  RecentOpportunitiesSection,
+  RecentOpportunitiesSkeleton,
+} from "@/components/home/opportunities-section";
 import { AnnouncementsSection } from "@/components/home/announcements-section";
 import { CtaBand } from "@/components/home/cta-band";
+import { StatsStrip } from "@/components/home/stats-strip";
 import { listEvents } from "@/lib/events-repo";
 import { isFutureEvent } from "@/lib/event-status";
 import { tracks } from "@/lib/content/tracks";
@@ -31,6 +36,11 @@ export default function HomePage() {
       </Suspense>
       {activeTrack ? <CotMSection track={activeTrack} /> : null}
       {resources.length > 0 ? <ResourcesSection resources={resources} /> : null}
+      {/* Newest community opportunities, streamed in so the page shell paints first. */}
+      <Suspense fallback={<RecentOpportunitiesSkeleton />}>
+        <RecentOpportunitiesSection />
+      </Suspense>
+      <StatsStrip />
       <CtaBand />
     </>
   );

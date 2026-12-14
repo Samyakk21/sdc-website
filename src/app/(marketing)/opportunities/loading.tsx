@@ -13,11 +13,11 @@ export default function OpportunitiesLoading() {
       <Container className="py-16 sm:py-20">
         <LoadingLabel label="Loading opportunities" />
         <div aria-hidden className="space-y-8">
-          <div className="rounded-3xl bg-ink-900 px-6 py-8 sm:px-9 sm:py-10">
+          <div className="rounded-3xl bg-surface-2 px-6 py-8 sm:px-9 sm:py-10">
             <div className="animate-pulse motion-reduce:animate-none space-y-4">
-              <div className="h-6 w-52 max-w-full rounded-full bg-white/10" />
-              <div className="h-8 w-80 max-w-full rounded-md bg-white/10" />
-              <div className="h-4 w-full max-w-lg rounded-md bg-white/10" />
+              <div className="h-6 w-52 max-w-full rounded-full bg-text/10" />
+              <div className="h-8 w-80 max-w-full rounded-md bg-text/10" />
+              <div className="h-4 w-full max-w-lg rounded-md bg-text/10" />
             </div>
           </div>
 

@@ -29,7 +29,7 @@ function renderDescription(text: string) {
         href={part}
         target="_blank"
         rel="noopener noreferrer"
-        className="font-medium text-brand-600 underline underline-offset-2 hover:text-brand-700"
+        className="text-link font-medium"
       >
         {part}
       </a>
@@ -110,8 +110,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
     } else {
       panel = (
         <>
-          <h2 className="text-lg font-semibold text-slate-900">Registration open</h2>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          <h2 className="text-lg font-semibold text-text">Registration open</h2>
+          <p className="mt-2 text-sm leading-relaxed text-text-muted">
             Sign in with your IISER Bhopal account to register. It only takes a moment.
           </p>
           <Button
@@ -127,8 +127,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   } else if (event.status === "upcoming") {
     panel = (
       <>
-        <h2 className="text-lg font-semibold text-slate-900">Registration opening soon</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <h2 className="text-lg font-semibold text-text">Registration opening soon</h2>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">
           Keep an eye on this page — registration will open closer to the event.
         </p>
       </>
@@ -136,8 +136,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   } else if (event.status === "registration_closed") {
     panel = (
       <>
-        <h2 className="text-lg font-semibold text-slate-900">Registration closed</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <h2 className="text-lg font-semibold text-text">Registration closed</h2>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">
           Registrations for this event have closed.
         </p>
       </>
@@ -145,8 +145,8 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
   } else {
     panel = (
       <>
-        <h2 className="text-lg font-semibold text-slate-900">{meta.label}</h2>
-        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        <h2 className="text-lg font-semibold text-text">{meta.label}</h2>
+        <p className="mt-2 text-sm leading-relaxed text-text-muted">
           {event.status === "completed"
             ? "This event has ended."
             : event.status === "cancelled"
@@ -162,7 +162,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <JsonLd data={eventStructuredData(event)} />
       <Link
         href="/events"
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-brand-700"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-text-muted hover:text-primary-text"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden />
         All events
@@ -174,46 +174,46 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
             <Badge tone={meta.tone}>{meta.label}</Badge>
             {track ? (
               <Link href={`/cotm/${track.slug}`}>
-                <Badge tone="ink">Career of the Month</Badge>
+                <Badge tone="brand">Career of the Month</Badge>
               </Link>
             ) : null}
           </div>
-          <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{event.title}</h1>
-          <p className="mt-3 text-sm font-medium text-slate-500">Organised by {event.organizer}</p>
-          <p className="mt-6 whitespace-pre-line text-base leading-relaxed text-slate-700">
+          <h1 className="mt-4 text-3xl font-bold tracking-tight text-text sm:text-4xl">{event.title}</h1>
+          <p className="mt-3 text-sm font-medium text-text-muted">Organised by {event.organizer}</p>
+          <p className="mt-6 whitespace-pre-line text-base leading-relaxed text-text-muted">
             {renderDescription(event.description)}
           </p>
 
-          <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
-            <ul className="space-y-4 text-sm text-slate-700">
+          <div className="nb-card mt-8 p-6">
+            <ul className="space-y-4 text-sm text-text">
               <li className="flex items-start gap-3">
-                <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden />
+                <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden />
                 <span>
-                  <span className="font-semibold text-slate-900">{formatDate(event.date)}</span>
+                  <span className="font-semibold text-text">{formatDate(event.date)}</span>
                   {event.startTime ? (
                     <span className="flex items-center gap-1.5">
-                      <Clock className="h-4 w-4 text-slate-400" aria-hidden />
+                      <Clock className="h-4 w-4 text-secondary" aria-hidden />
                       {event.endTime ? `${formatTime(event.startTime)} – ${formatTime(event.endTime)}` : formatTime(event.startTime)}
                     </span>
                   ) : null}
                 </span>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden />
+                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden />
                 <span>
-                  <span className="font-semibold text-slate-900">{event.location}</span>
-                  <span className="ml-2 text-slate-500">{event.mode === "online" ? "· Online" : event.mode === "hybrid" ? "· Hybrid" : "· On campus"}</span>
+                  <span className="font-semibold text-text">{event.location}</span>
+                  <span className="ml-2 text-text-muted">{event.mode === "online" ? "· Online" : event.mode === "hybrid" ? "· Hybrid" : "· On campus"}</span>
                 </span>
               </li>
               {event.capacity ? (
                 <li className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden />
+                  <Users className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden />
                   <span>Capacity: {event.capacity} participants</span>
                 </li>
               ) : null}
               {event.registrationDeadline ? (
                 <li className="flex items-start gap-3">
-                  <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden />
+                  <Calendar className="mt-0.5 h-5 w-5 shrink-0 text-secondary" aria-hidden />
                   <span>Registration deadline: {formatDate(event.registrationDeadline)}</span>
                 </li>
               ) : null}
@@ -222,18 +222,18 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
         </div>
 
         <aside className="lg:col-span-1">
-          <div className="sticky top-24 rounded-xl border border-slate-200 bg-slate-50 p-6">
+          <div className="nb-card sticky top-24 bg-surface-2 p-6">
             {panel}
 
             {track ? (
-              <div className="mt-6 border-t border-slate-200 pt-5">
-                <p className="text-sm font-medium text-slate-900">Part of Career of the Month</p>
-                <p className="mt-1 text-xs text-slate-500">
+              <div className="mt-6 border-t border-border pt-5">
+                <p className="text-sm font-medium text-text">Part of Career of the Month</p>
+                <p className="mt-1 text-xs text-text-muted">
                   {track.title} · {trackEvents.length} events in this track
                 </p>
                 <Link
                   href={`/cotm/${track.slug}`}
-                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand-600 hover:text-brand-700"
+                  className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-text-muted hover:text-primary-text"
                 >
                   View track →
                 </Link>

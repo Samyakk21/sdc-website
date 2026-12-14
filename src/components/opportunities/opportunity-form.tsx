@@ -103,22 +103,22 @@ export function OpportunityForm({
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/55 p-0 backdrop-blur-sm sm:items-center sm:p-6">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-text/20 p-0 sm:items-center sm:p-6">
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="opportunity-form-title"
-        className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:rounded-2xl sm:p-8"
+        className="nb-card max-h-[92vh] w-full max-w-2xl overflow-y-auto p-6 sm:p-8"
       >
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">
+            <p className="text-sm font-semibold uppercase tracking-wider text-secondary">
               Give it a boost
             </p>
-            <h2 id="opportunity-form-title" className="mt-1 text-2xl font-bold text-slate-900">
+            <h2 id="opportunity-form-title" className="mt-1 text-2xl font-bold text-text">
               Share an opportunity
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-text-muted">
               Help someone in the IISER Bhopal community find their next step.
             </p>
           </div>
@@ -126,21 +126,21 @@ export function OpportunityForm({
             type="button"
             onClick={onClose}
             aria-label="Close form"
-            className="rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+            className="rounded-lg p-2 text-text-muted transition-[background-color,color] duration-150 ease-out hover:bg-surface-2 hover:text-text"
           >
             <X className="h-5 w-5" aria-hidden />
           </button>
         </div>
 
         {state?.ok ? (
-          <div className="mt-8 rounded-xl border border-green-200 bg-green-50 p-6 text-center">
-            <CheckCircle2 className="mx-auto h-10 w-10 text-green-700" aria-hidden />
-            <h3 className="mt-3 text-lg font-semibold text-slate-900">Thanks for sharing!</h3>
-            <p className="mt-1 text-sm text-slate-600">{state.message}</p>
+          <div className="nb-card mt-8 border-status-open bg-status-open-soft p-6 text-center">
+            <CheckCircle2 className="mx-auto h-10 w-10 text-status-open" aria-hidden />
+            <h3 className="mt-3 text-lg font-semibold text-text">Thanks for sharing!</h3>
+            <p className="mt-1 text-sm text-text-muted">{state.message}</p>
             <button
               type="button"
               onClick={onClose}
-              className="mt-5 rounded-lg bg-ink-900 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-ink-800"
+              className="nb-btn nb-btn-primary mt-5 px-5 py-2.5 text-sm"
             >
               Back to opportunities
             </button>
@@ -160,7 +160,7 @@ export function OpportunityForm({
             <input type="hidden" name="tags" value={tags.join(",")} />
 
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-text">
                 Opportunity title
                 <input
                   name="title"
@@ -168,10 +168,10 @@ export function OpportunityForm({
                   minLength={5}
                   maxLength={160}
                   placeholder="e.g. Summer research assistant"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500"
+                  className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-primary"
                 />
               </label>
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-text">
                 Organization
                 <input
                   name="organization"
@@ -179,16 +179,16 @@ export function OpportunityForm({
                   minLength={2}
                   maxLength={120}
                   placeholder="Lab, company, or organizer"
-                  className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500"
+                  className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-primary"
                 />
               </label>
             </div>
 
-            <p className="rounded-lg bg-slate-50 px-3 py-2.5 text-xs leading-relaxed text-slate-500">
+            <p className="rounded-lg bg-surface-2 px-3 py-2.5 text-xs leading-relaxed text-text-muted">
               {contributorName ? (
                 <>
                   Posting as{" "}
-                  <span className="font-medium text-slate-700">{contributorName}</span>
+                  <span className="font-medium text-text">{contributorName}</span>
                   . Upvotes count towards your account.
                 </>
               ) : (
@@ -196,15 +196,15 @@ export function OpportunityForm({
               )}
             </p>
 
-            <label className="flex items-start gap-3 rounded-lg border border-slate-200 px-3 py-2.5 text-sm text-slate-700">
+            <label className="flex items-start gap-3 rounded-lg border border-border px-3 py-2.5 text-sm text-text">
               <input
                 type="checkbox"
                 name="is_anonymous"
-                className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-600"
+                className="mt-0.5 h-4 w-4 rounded border-border accent-primary"
               />
               <span>
                 <span className="font-medium">Post anonymously</span>
-                <span className="mt-0.5 block text-xs font-normal leading-relaxed text-slate-500">
+                <span className="mt-0.5 block text-xs font-normal leading-relaxed text-text-muted">
                   Your name stays off the board, but the post is still linked to
                   your account for upvote stats.
                 </span>
@@ -214,10 +214,10 @@ export function OpportunityForm({
             <div className="space-y-2">
               <label
                 htmlFor="department-select"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-sm font-medium text-text"
               >
                 Department{" "}
-                <span className="font-normal text-slate-400">· select all that apply</span>
+                <span className="font-normal text-text-muted">· select all that apply</span>
               </label>
               <div className="relative" ref={departmentMenuRef}>
                 <button
@@ -226,13 +226,13 @@ export function OpportunityForm({
                   onClick={() => setDepartmentMenuOpen((open) => !open)}
                   aria-haspopup="listbox"
                   aria-expanded={departmentMenuOpen}
-                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-left text-sm transition-colors hover:border-brand-500 focus:border-brand-500"
+                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 text-left text-sm transition-[border-color] duration-150 ease-out hover:border-primary focus:border-primary"
                 >
                   <span
                     className={
                       selectedDepartments.size > 0
-                        ? "text-slate-900"
-                        : "text-slate-400"
+                        ? "text-text"
+                        : "text-text-muted"
                     }
                   >
                     {selectedDepartments.size === 0
@@ -242,7 +242,7 @@ export function OpportunityForm({
                         } selected`}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-text-muted transition-transform ${
                       departmentMenuOpen ? "rotate-180" : ""
                     }`}
                     aria-hidden
@@ -254,20 +254,20 @@ export function OpportunityForm({
                     role="listbox"
                     aria-multiselectable="true"
                     aria-label="Departments"
-                    className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg"
+                    className="nb-card absolute z-20 mt-1 max-h-64 w-full overflow-y-auto p-1"
                   >
                     {departments.map((department) => {
                       const active = selectedDepartments.has(department);
                       return (
                         <label
                           key={department}
-                          className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50"
+                          className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm text-text transition-[background-color] duration-150 ease-out hover:bg-surface-2"
                         >
                           <input
                             type="checkbox"
                             checked={active}
                             onChange={() => toggleDepartment(department)}
-                            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                            className="h-4 w-4 rounded border-border text-primary-text focus:ring-primary"
                           />
                           {department}
                         </label>
@@ -282,14 +282,14 @@ export function OpportunityForm({
                   {Array.from(selectedDepartments).map((department) => (
                     <span
                       key={department}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary-text"
                     >
                       {department}
                       <button
                         type="button"
                         onClick={() => toggleDepartment(department)}
                         aria-label={`Remove ${department}`}
-                        className="rounded-full p-0.5 text-brand-600 hover:bg-brand-100"
+                        className="rounded-full p-0.5 text-primary-text hover:bg-primary-soft hover:opacity-90"
                       >
                         <X className="h-3 w-3" aria-hidden />
                       </button>
@@ -300,26 +300,27 @@ export function OpportunityForm({
             </div>
 
             <div className="space-y-2">
-              <label className="block text-sm font-medium text-slate-700">
+              <label
+                htmlFor="tag-select"
+                className="block text-sm font-medium text-text"
+              >
                 Application deadline{" "}
-                <span className="font-normal text-slate-400">· optional</span>
+                <span className="font-normal text-text-muted">· optional</span>
               </label>
               <input
                 name="deadline"
                 type="date"
-                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-brand-500 sm:max-w-xs"
+                className="w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-text focus:border-primary sm:max-w-xs"
               />
             </div>
 
             <div className="space-y-2">
               <label
                 htmlFor="tag-select"
-                className="block text-sm font-medium text-slate-700"
+                className="block text-sm font-medium text-text"
               >
                 Tags{" "}
-                <span className="font-normal text-slate-400">
-                  · select all that apply
-                </span>
+                <span className="font-normal text-text-muted">· select all that apply</span>
               </label>
               <div className="relative" ref={tagMenuRef}>
                 <button
@@ -328,15 +329,15 @@ export function OpportunityForm({
                   onClick={() => setTagMenuOpen((open) => !open)}
                   aria-haspopup="listbox"
                   aria-expanded={tagMenuOpen}
-                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-left text-sm transition-colors hover:border-brand-500 focus:border-brand-500"
+                  className="flex w-full items-center justify-between gap-2 rounded-lg border border-border bg-surface px-3 py-2.5 text-left text-sm transition-[border-color] duration-150 ease-out hover:border-primary focus:border-primary"
                 >
-                  <span className={tags.length > 0 ? "text-slate-900" : "text-slate-400"}>
+                  <span className={tags.length > 0 ? "text-text" : "text-text-muted"}>
                     {tags.length === 0
                       ? "Select tags"
                       : `${tags.length} tag${tags.length === 1 ? "" : "s"} selected`}
                   </span>
                   <ChevronDown
-                    className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${
+                    className={`h-4 w-4 shrink-0 text-text-muted transition-transform ${
                       tagMenuOpen ? "rotate-180" : ""
                     }`}
                     aria-hidden
@@ -348,20 +349,20 @@ export function OpportunityForm({
                     role="listbox"
                     aria-multiselectable="true"
                     aria-label="Tags"
-                    className="absolute z-20 mt-1 max-h-64 w-full overflow-y-auto rounded-lg border border-slate-200 bg-white p-1 shadow-lg"
+                    className="nb-card absolute z-20 mt-1 max-h-64 w-full overflow-y-auto p-1"
                   >
                     {opportunityTags.map((tag) => {
                       const active = tags.includes(tag);
                       return (
                         <label
                           key={tag}
-                          className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50"
+                          className="flex cursor-pointer items-center gap-2.5 rounded-md px-3 py-2 text-sm text-text transition-[background-color] duration-150 ease-out hover:bg-surface-2"
                         >
                           <input
                             type="checkbox"
                             checked={active}
                             onChange={() => toggleTag(tag)}
-                            className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500"
+                            className="h-4 w-4 rounded border-border text-primary-text focus:ring-primary"
                           />
                           {tag}
                         </label>
@@ -376,14 +377,14 @@ export function OpportunityForm({
                   {tags.map((tag) => (
                     <span
                       key={tag}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-xs font-medium text-primary-text"
                     >
                       {tag}
                       <button
                         type="button"
                         onClick={() => removeTag(tag)}
                         aria-label={`Remove tag ${tag}`}
-                        className="rounded-full p-0.5 text-brand-600 hover:bg-brand-100"
+                        className="rounded-full p-0.5 text-primary-text hover:bg-primary-soft hover:opacity-90"
                       >
                         <X className="h-3 w-3" aria-hidden />
                       </button>
@@ -391,11 +392,11 @@ export function OpportunityForm({
                   ))}
                 </div>
               ) : null}
-              <p className="text-xs text-slate-500">Choose up to 5 tags.</p>
+              <p className="text-xs text-text-muted">Choose up to 5 tags.</p>
             </div>
 
             <div className="space-y-3">
-              <label className="block text-sm font-medium text-slate-700">
+              <label className="block text-sm font-medium text-text">
                 What should applicants know?
               </label>
               <textarea
@@ -405,39 +406,39 @@ export function OpportunityForm({
                 maxLength={2000}
                 rows={4}
                 placeholder="Share the role, who can apply, and any details that will help students decide."
-                className="mt-1.5 w-full resize-y rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-brand-500"
+                className="mt-1.5 w-full resize-y rounded-lg border border-border bg-surface px-3 py-2.5 text-sm leading-relaxed text-text placeholder:text-text-muted focus:border-primary"
               />
             </div>
 
-            <label className="block text-sm font-medium text-slate-700">
+            <label className="block text-sm font-medium text-text">
               Application link
               <input
                 name="application_url"
                 type="url"
                 required
                 placeholder="https://"
-                className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500"
+                className="mt-1.5 w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-text placeholder:text-text-muted focus:border-primary"
               />
             </label>
 
             {state && !state.ok ? (
-              <p role="alert" className="rounded-lg bg-brand-50 px-4 py-3 text-sm text-brand-800">
+              <p role="alert" className="rounded-lg bg-status-cancelled-soft px-4 py-3 text-sm text-status-cancelled">
                 {state.message}
               </p>
             ) : null}
 
-            <div className="flex flex-col-reverse gap-3 border-t border-slate-100 pt-5 sm:flex-row sm:justify-end">
+            <div className="flex flex-col-reverse gap-3 border-t border-border pt-5 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={onClose}
-                className="rounded-lg border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                className="nb-btn nb-btn-outline px-5 py-2.5 text-sm text-text-muted"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={pending}
-                className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700 disabled:cursor-wait disabled:opacity-60"
+                className="nb-btn nb-btn-primary nb-bounce px-5 py-2.5 text-sm disabled:cursor-wait disabled:opacity-60"
               >
                 {pending ? "Sharing…" : "Share opportunity"}
               </button>

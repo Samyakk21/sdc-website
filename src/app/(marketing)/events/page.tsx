@@ -53,7 +53,7 @@ export default function EventsPage() {
               />
               <ol className="mt-8 space-y-4">
                 {sortedAnnouncements.map((announcement) => (
-                  <li key={announcement.title} className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8">
+                  <li key={announcement.title} className="nb-card p-6 sm:p-8">
                     <div className="flex flex-wrap items-center gap-2">
                       {announcement.pinned ? (
                         <Badge tone="brand">
@@ -61,12 +61,12 @@ export default function EventsPage() {
                           Pinned
                         </Badge>
                       ) : null}
-                      <time className="text-xs text-slate-500" dateTime={announcement.date}>
+                      <time className="text-xs text-text-muted" dateTime={announcement.date}>
                         {formatDate(announcement.date)}
                       </time>
                     </div>
-                    <h3 className="mt-3 text-xl font-semibold text-slate-900">{announcement.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-slate-600">{announcement.body}</p>
+                    <h3 className="mt-3 text-xl font-semibold text-text">{announcement.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-text-muted">{announcement.body}</p>
                   </li>
                 ))}
               </ol>
@@ -149,7 +149,11 @@ function EventsListsSkeleton() {
       <Skeleton className="h-3 w-24" />
       <Skeleton className="mt-3 h-8 w-80 max-w-full" />
       <Skeleton className="mt-3 h-4 w-full max-w-xl" />
-      <Skeleton className="mt-8 h-72 w-full rounded-xl" />
+      <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {[0, 1, 2].map((i) => (
+          <Skeleton key={i} className="h-[22rem] w-full rounded-2xl" />
+        ))}
+      </div>
     </section>
   );
 }

@@ -48,7 +48,7 @@ export default async function AdminResourcesListPage() {
         ) : null}
 
         {rows.length > 0 ? (
-          <div className="mt-8 overflow-x-auto rounded-xl border border-slate-200 bg-white">
+          <div className="nb-card mt-8 overflow-x-auto">
             <table className="w-full text-sm text-slate-600">
               <thead>
                 <tr className="bg-slate-50 text-slate-900 text-xs uppercase tracking-wider">
@@ -73,9 +73,9 @@ export default async function AdminResourcesListPage() {
                     </td>
                     <td className="px-6 py-4">
                       {row.is_published ? (
-                        <Badge tone="green">Published</Badge>
+                        <Badge tone="open">Published</Badge>
                       ) : (
-                        <Badge tone="slate">Draft</Badge>
+                        <Badge tone="concluded">Draft</Badge>
                       )}
                     </td>
                     <td className="px-6 py-4 text-right">

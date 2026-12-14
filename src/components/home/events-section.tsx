@@ -11,12 +11,13 @@ import type { SDCEvent } from "@/lib/types";
 export function EventsSection({ events, limit = 3 }: { events: SDCEvent[]; limit?: number }) {
   const visible = events.slice(0, limit);
   return (
-    <section className="bg-white py-16 sm:py-20">
+    <section className="bg-bg py-16 sm:py-20 reveal">
       <Container>
         <SectionHeader
           eyebrow="Events"
           title="Upcoming events"
           description="Talks, workshops, and sessions you can attend now."
+          divider
           action={
             <Button href="/events" variant="outline" size="sm">
               View all events
@@ -26,9 +27,9 @@ export function EventsSection({ events, limit = 3 }: { events: SDCEvent[]; limit
         />
         {visible.length > 0 ? (
           <ul className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {visible.map((event) => (
+            {visible.map((event, index) => (
               <li key={event.slug} className="min-w-0">
-                <EventCard event={event} />
+                <EventCard event={event} rank={index + 1} />
               </li>
             ))}
           </ul>
@@ -49,14 +50,19 @@ export function EventsSection({ events, limit = 3 }: { events: SDCEvent[]; limit
 /** Matches EventsSection's frame so the hero and static sections can paint first. */
 export function EventsSectionSkeleton() {
   return (
-    <section className="bg-white py-16 sm:py-20" aria-hidden>
+    <section className="bg-bg py-16 sm:py-20" aria-hidden>
       <Container>
         <SectionHeader
           eyebrow="Events"
           title="Upcoming events"
           description="Talks, workshops, and sessions you can attend now."
+          divider
         />
-        <Skeleton className="mt-10 h-64 w-full rounded-xl" />
+        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} className="h-[22rem] w-full rounded-2xl" />
+          ))}
+        </div>
       </Container>
     </section>
   );

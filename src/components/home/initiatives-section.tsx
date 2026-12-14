@@ -3,17 +3,19 @@ import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-heading";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { initiatives } from "@/lib/content/initiatives";
 
 export function InitiativesSection({ limit = 6 }: { limit?: number }) {
   const visible = initiatives.slice(0, limit);
   return (
-    <section className="bg-slate-50 py-16 sm:py-20">
+    <section className="bg-surface py-16 sm:py-20 reveal">
       <Container>
         <SectionHeader
           eyebrow="What we do"
           title="Six core verticals working together"
           description="Every initiative exists to accelerate your growth — from placements and careers to leadership and entrepreneurship."
+          divider
           action={
             <Button href="/initiatives" variant="outline" size="sm">
               View all initiatives
@@ -23,22 +25,22 @@ export function InitiativesSection({ limit = 6 }: { limit?: number }) {
         />
         <ul className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((initiative) => (
-            <li key={initiative.slug}>
-              <a
+            <li key={initiative.slug} className="min-w-0">
+              <Card
+                as="a"
                 href={initiative.href ?? `/initiatives#${initiative.slug}`}
                 target={initiative.href ? "_blank" : undefined}
                 rel={initiative.href ? "noopener noreferrer" : undefined}
-                className="group flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md"
+                interactive
+                className="group flex h-full flex-col p-6"
               >
-                <h3 className="text-lg font-semibold text-slate-900 group-hover:text-brand-700">
-                  {initiative.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">{initiative.description}</p>
-                <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-medium text-brand-600">
+                <h3 className="text-lg font-semibold text-text">{initiative.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-text-muted">{initiative.description}</p>
+                <span className="mt-auto flex items-center gap-1 pt-4 text-sm font-medium text-secondary">
                   {initiative.href ? "Visit website" : "Learn more"}
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                 </span>
-              </a>
+              </Card>
             </li>
           ))}
         </ul>

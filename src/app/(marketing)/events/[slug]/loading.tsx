@@ -19,7 +19,7 @@ export default function EventDetailLoading() {
               <Skeleton className="h-4 w-4/5" />
             </div>
 
-            <div className="mt-8 rounded-xl border border-slate-200 bg-white p-6">
+            <div className="nb-card mt-8 p-6">
               <div className="space-y-4">
                 <Skeleton className="h-4 w-2/3" />
                 <Skeleton className="h-4 w-1/2" />
@@ -30,7 +30,7 @@ export default function EventDetailLoading() {
           </div>
 
           <aside className="lg:col-span-1">
-            <div className="rounded-xl border border-slate-200 bg-slate-50 p-6">
+            <div className="nb-card bg-surface-2 p-6">
               <Skeleton className="h-4 w-40" />
               <Skeleton className="mt-3 h-3 w-full" />
               <Skeleton className="mt-2 h-3 w-4/5" />

@@ -2,14 +2,32 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
+/* Raw brand palettes: never theme-swapped. Sampled from public/images/sdc-logo.svg
+   (bright red #f5122b, deep red #cf2323, navy #021e37, blue #0f4a7e). */
 @theme {
+  --color-sdc-red-400: #ff5565; /* red text and icons on dark */
+  --color-sdc-red-500: #f5122b; /* logo red: decorative, large display text */
+  --color-sdc-red-600: #d71a2b; /* button fill, white text */
+  --color-sdc-red-700: #b4141f; /* hover, links on light */
+  --color-sdc-blue-900: #021e37;
+  --color-sdc-blue-700: #0f4a7e; /* logo blue: text and icons on light */
+  --color-sdc-blue-600: #1f74bf; /* blue fill on dark, white text */
+  --color-sdc-blue-500: #1a68ad; /* hover on dark */
+  --color-sdc-blue-300: #6ab0ea; /* blue text and links on dark */
+
+  /* Fluid type: display/h1 are heavy, tight and short-leading. */
+  --text-display: clamp(2.75rem, 1.7rem + 4.4vw, 5rem);
+  --text-h1: clamp(2.25rem, 1.5rem + 2.9vw, 3.75rem);
+  --text-hero: clamp(3.5rem, 2.6rem + 2vw, 4rem);
+  --text-h2: clamp(1.75rem, 1.35rem + 1.6vw, 2.5rem);
+  --text-h3: clamp(1.25rem, 1.1rem + 0.7vw, 1.5rem);
+  --text-body: 1.0625rem;
+  --text-eyebrow: 0.75rem;
+  --tracking-display: -0.03em;
+  --tracking-eyebrow: 0.18em;
+  --leading-display: 1.05;
+
+  /* Legacy palettes stay until each component migrates to semantic tokens. */
   --color-brand-50: #fef2f3;
   --color-brand-100: #fde3e6;
   --color-brand-200: #fbccd1;
@@ -35,15 +53,100 @@
   --color-ink-950: #021221;
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #0f172a;
+/* Semantic roles. Only these swap between themes; raw palettes never do.
+   `inline` keeps the utility pointing at the live custom property so one
+   `.dark` class flips every migrated component. */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-text: var(--primary-text);
+  --color-primary-soft: var(--primary-soft);
+  --color-secondary: var(--secondary);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-on-primary: var(--on-primary);
+
+  /* One low-opacity shadow token, exposed as the `shadow-card` utility so the
+     dark override is picked up at runtime. */
+  --shadow-card: var(--shadow-soft);
+
+  /* Status has its own vocabulary — brand red is never the only error signal. */
+  --color-status-open: var(--status-open);
+  --color-status-open-soft: var(--status-open-soft);
+  --color-status-closing: var(--status-closing);
+  --color-status-closing-soft: var(--status-closing-soft);
+  --color-status-concluded: var(--status-concluded);
+  --color-status-concluded-soft: var(--status-concluded-soft);
+  --color-status-cancelled: var(--status-cancelled);
+  --color-status-cancelled-soft: var(--status-cancelled-soft);
+
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Light: red is primary, blue is secondary. .theme-light lets the checkpoint
+   render a light panel next to a dark one even when the page theme is dark. */
+:root,
+.theme-light {
+  color-scheme: light;
+
+  --bg: #f7f8fa;
+  --surface: #ffffff;
+  --surface-2: #f1f3f6;
+  --border: #e3e6eb;
+  --text: #0f1722;
+  --text-muted: #556070;
+
+  --primary: #d71a2b;
+  --primary-hover: #b4141f;
+  --primary-text: #c21628;
+  --primary-soft: #fdecee;
+  --secondary: #0f4a7e;
+  --secondary-soft: #e8f0f8;
+  --on-primary: #ffffff;
+
+  --status-open: #146c43;
+  --status-open-soft: #e8f5ee;
+  --status-closing: #8a5300;
+  --status-closing-soft: #fff5dd;
+  --status-concluded: #475569;
+  --status-concluded-soft: #eef1f5;
+  --status-cancelled: #9f1239;
+  --status-cancelled-soft: #fdecef;
+
+  /* Neubrutalist card + button tokens. The ink is the hard edge colour; the
+     accent reuses the existing brand red rather than adding a new colour. */
+  --nb-ink: #111827;
+  --nb-accent: var(--color-sdc-red-600);
+  --nb-on-accent: #ffffff;
+  --nb-radius: 10px;
+  --nb-border: 2px;
+  --nb-border-thick: 6px;
+  --nb-btn-border-thick: 4px;
+  --nb-tint-yellow: #fef9c3;
+  --nb-tint-red: #fdecee;
+  --nb-tint-blue: #e8f0f8;
+
+  --shadow-soft: 0 1px 2px rgb(15 23 34 / 0.05), 0 10px 28px rgb(15 23 34 / 0.05);
+
+  --background: var(--bg);
+  --foreground: var(--text);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--bg);
+  color: var(--text);
   font-family: var(--font-geist-sans, ui-sans-serif, system-ui, sans-serif);
+  font-size: var(--text-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -60,6 +163,17 @@ html {
   }
 }
 
+/* Safety net: no animation, transition or smooth scroll for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* Let multi-line headings fill their lines evenly instead of ragging. */
 h1,
 h2,
@@ -68,40 +182,295 @@ h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-brand-600);
+  outline: 2px solid var(--primary-text);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
 ::selection {
-  background-color: var(--color-brand-100);
-  color: var(--color-brand-900);
+  background-color: var(--primary-soft);
+  color: var(--text);
+}
+
+/* Eyebrow: Geist Mono, small, uppercase, wide tracking, coloured dot. */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-geist-mono, ui-monospace, monospace);
+  font-size: var(--text-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.eyebrow::before {
+  content: "";
+  width: 0.375rem;
+  height: 0.375rem;
+  flex: none;
+  border-radius: 9999px;
+  background-color: var(--secondary);
+}
+
+/* Thin section divider — a hairline, never a heavy block. */
+.section-divider {
+  height: 1px;
+  border: 0;
+  background-color: var(--border);
+}
+
+/* Links take the primary role in both themes. */
+.text-link {
+  color: var(--primary-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, var(--primary-text) 35%, transparent);
+  text-underline-offset: 3px;
+  transition: opacity 150ms ease-out;
+}
+.text-link:hover {
+  text-decoration-color: var(--primary-text);
+  opacity: 0.8;
+}
+
+.body-copy {
+  max-width: 68ch;
+  font-size: var(--text-body);
+  line-height: 1.65;
+}
+
+/* --------------------------- Neubrutalist cards ---------------------------
+   One shared chunky-window surface: hairline top/left edge, thick bottom/right
+   edge, firm corners, no soft shadow. Interactive cards add a small lift. */
+@layer components {
+  .nb-card {
+    box-sizing: border-box;
+    border-style: solid;
+    border-color: var(--nb-ink);
+    border-width: var(--nb-border) var(--nb-border-thick) var(--nb-border-thick) var(--nb-border);
+    border-radius: var(--nb-radius);
+    background-color: var(--surface);
+  }
+
+  .nb-card-clickable {
+    cursor: pointer;
+    transition: transform 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .nb-card-clickable:hover {
+      transform: translateY(-4px);
+    }
+  }
+
+  .nb-card-clickable:active {
+    transform: translateY(-1px);
+  }
+
+  /* Optional pastel tints for cards that carry a category or status. Text
+     keeps using the semantic text tokens, so contrast stays AA in both themes. */
+  .nb-tint-yellow {
+    background-color: var(--nb-tint-yellow);
+  }
+  .nb-tint-red {
+    background-color: var(--nb-tint-red);
+  }
+  .nb-tint-blue {
+    background-color: var(--nb-tint-blue);
+  }
+
+  /* ------------------------------ Buttons ------------------------------ */
+  .nb-btn {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-style: solid;
+    border-color: var(--nb-ink);
+    border-width: var(--nb-border) var(--nb-btn-border-thick) var(--nb-btn-border-thick) var(--nb-border);
+    border-radius: var(--nb-radius);
+    font-weight: 600;
+    transition:
+      transform 150ms ease-out,
+      background-color 150ms ease-out,
+      color 150ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .nb-btn:not(:disabled):not([aria-disabled="true"]):hover {
+      transform: translateY(-2px);
+    }
+  }
+
+  .nb-btn:not(:disabled):not([aria-disabled="true"]):active {
+    transform: translateY(1px);
+  }
+
+  .nb-btn:disabled,
+  .nb-btn[aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+
+  .nb-btn-primary {
+    background-color: var(--nb-accent);
+    color: var(--nb-on-accent);
+  }
+  .nb-btn-secondary {
+    background-color: var(--surface);
+    color: var(--text);
+  }
+  .nb-btn-outline {
+    background-color: transparent;
+    color: var(--text);
+  }
+  .nb-btn-ghost {
+    border-color: transparent;
+    background-color: transparent;
+    color: var(--text);
+  }
+  .nb-btn-danger {
+    background-color: var(--surface);
+    color: var(--status-cancelled);
+  }
+
+  @media (hover: hover) {
+    .nb-btn-primary:not(:disabled):not([aria-disabled="true"]):hover {
+      background-color: color-mix(in oklab, var(--nb-accent) 86%, black);
+    }
+    .nb-btn-secondary:not(:disabled):not([aria-disabled="true"]):hover,
+    .nb-btn-outline:not(:disabled):not([aria-disabled="true"]):hover,
+    .nb-btn-danger:not(:disabled):not([aria-disabled="true"]):hover {
+      background-color: var(--surface-2);
+    }
+    .nb-btn-ghost:not(:disabled):not([aria-disabled="true"]):hover {
+      background-color: var(--surface-2);
+    }
+  }
+}
+
+/* Focus rings live outside the layer so they beat the global :focus-visible
+   rule. Never remove them. */
+.nb-card-clickable:focus-visible,
+.nb-btn:focus-visible {
+  outline: 3px solid var(--nb-accent);
+  outline-offset: 2px;
+  border-radius: var(--nb-radius);
+}
+
+/* Bouncing commit actions. Only runs for pointer devices, only when the
+   button is actually actionable, and never for reduced-motion users. */
+@keyframes nb-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (hover: hover) {
+  .nb-bounce:not(:disabled):not([aria-disabled="true"]):hover,
+  .nb-bounce:not(:disabled):not([aria-disabled="true"]):focus-visible {
+    animation: nb-bounce 0.6s ease-in-out infinite;
+  }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  .nb-bounce {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nb-card-clickable:hover,
+  .nb-card-clickable:active,
+  .nb-btn:hover,
+  .nb-btn:active {
+    transform: none;
+  }
+
+  @media (hover: hover) {
+    .nb-card-clickable:hover {
+      background-color: var(--surface-2);
+    }
+  }
+}
+
+/* ------------------------------ Scroll reveals ------------------------------
+   CSS-only, below-the-fold reveals using animation-timeline: view().
+   Opacity + small translate, no JavaScript. Honor reduced motion. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: reveal both;
+    animation-timeline: view();
+    animation-range: entry 15% cover 55%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      animation: none;
+    }
+  }
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
 }
 
 /* ------------------------------ Dark mode ------------------------------
-   Light mode above is untouched: mainly white + red. Dark mode flips the
-   scheme to soft "LCD black" + SDC blue by remapping the custom properties
-   that every Tailwind utility compiles to, so the whole site follows at
-   once. Variables that serve both a background and a text role are flipped
-   background-first (white text must stay legible on fills) and their text
-   uses are re-tuned in the targeted overrides below.
-
-   These rules are deliberately unlayered: unlayered CSS outranks Tailwind's
-   layered utilities no matter the specificity, which is what lets a single
-   `.dark .bg-white` restyle every card without touching component markup.
-   Hover/focus states that would be masked by such rules get matching
-   unlayered rules back, ordered after them. */
-
+   Dark: blue is primary, red is secondary. Page surfaces stay neutral; brand
+   colour lives on elements only. */
 .dark {
   color-scheme: dark;
 
-  /* Soft LCD black — never pure #000. */
-  --background: #131519;
-  --foreground: #e7eaef;
+  --bg: #101216;
+  --surface: #171a20;
+  --surface-2: #1e222a;
+  --border: #2a2f38;
+  --text: #f2f4f7;
+  --text-muted: #9aa3b2;
 
-  /* Neutrals: 50/100/200 darken (fills, borders), 500/600/700/900 lighten
-     (text). slate-300/400 stay as-is because they carry footer and dark
-     panel text; their border uses are re-tuned below. */
+  --primary: #1f74bf;
+  --primary-hover: #1a68ad;
+  --primary-text: #6ab0ea;
+  --primary-soft: #12263a;
+  --secondary: #ff5565;
+  --secondary-soft: #2a1519;
+  --on-primary: #ffffff;
+
+  --status-open: #6ee7b7;
+  --status-open-soft: #10281f;
+  --status-closing: #fcd34d;
+  --status-closing-soft: #2a2110;
+  --status-concluded: #9aa3b2;
+  --status-concluded-soft: #1e222a;
+  --status-cancelled: #fda4af;
+  --status-cancelled-soft: #2a1519;
+
+  /* Neubrutalist tokens flip to a near-white edge over dark surfaces. */
+  --nb-ink: #f5f5f5;
+  --nb-accent: var(--color-sdc-red-400);
+  --nb-on-accent: #111827;
+  --nb-tint-yellow: #2a2410;
+  --nb-tint-red: #2a1519;
+  --nb-tint-blue: #12263a;
+
+  --background: var(--bg);
+  --foreground: var(--text);
+
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.2), 0 10px 28px rgb(0 0 0 / 0.28);
+
+  /* ---- TEMPORARY LEGACY BRIDGE ----
+     Unmigrated components still use the old brand, ink and slate classes. Keep their
+     old dark remaps until those components move to semantic tokens, then
+     delete this whole block (one migration at a time). */
   --color-slate-50: #15181d;
   --color-slate-100: #20242c;
   --color-slate-200: #2c313a;
@@ -110,9 +479,6 @@ h3 {
   --color-slate-700: #c6ccd6;
   --color-slate-900: #f2f5f9;
 
-  /* SDC red flips to SDC blue. Steps used as fills (50–300 tints, 600/700
-     buttons, 800 hover) stay dark enough for white text; text uses of the
-     same steps are overridden below. */
   --color-brand-50: #101f36;
   --color-brand-100: #16294a;
   --color-brand-200: #1e3a5f;
@@ -125,19 +491,15 @@ h3 {
   --color-brand-900: #172554;
   --color-brand-950: #0b1220;
 
-  /* Ink blue gets richer for interactive fills. Footer and dark panels keep
-     their own ink-950 navy — deliberately unchanged. ink-600 is text/ring
-     only (event month, badge ring) so it flips light directly. */
   --color-ink-50: #0f2035;
   --color-ink-100: #16294a;
   --color-ink-600: #8fb3d9;
   --color-ink-800: #1d4470;
   --color-ink-900: #13304f;
 
-  /* Semantic colours: light tints become dark tints with light text. */
   --color-red-50: #2a1518;
   --color-red-200: #7f2d33;
-  --color-red-600: #dc2626; /* hover fill under white text; text use overridden */
+  --color-red-600: #dc2626;
   --color-red-700: #fca5a5;
   --color-amber-50: #2a2110;
   --color-amber-200: #7a5a1c;
@@ -151,11 +513,6 @@ h3 {
   --color-emerald-50: #0d2820;
   --color-emerald-600: #34d399;
   --color-emerald-700: #6ee7b7;
-}
-
-.dark ::selection {
-  background-color: #1e3a5f;
-  color: #dbeafe;
 }
 
 /* White cards, sections and panels become an elevated dark surface. The
@@ -196,7 +553,6 @@ h3 {
 
 /* Text roles of variables that were flipped background-first. */
 .dark .text-brand-50 {
-  /* CTA subtitle, sitting on the gradient */
   color: #dbeafe;
 }
 .dark .text-brand-600 {

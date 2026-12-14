@@ -95,18 +95,17 @@ export function OpportunityBoard({
 
   return (
     <>
-      <section className="relative overflow-hidden rounded-3xl bg-ink-900 px-6 py-8 text-white sm:px-9 sm:py-10">
-        <div className="pointer-events-none absolute -right-12 -top-24 h-64 w-64 rounded-full bg-brand-600/20 blur-3xl" />
+      <section className="nb-card relative overflow-hidden bg-surface-2 px-6 py-8 sm:px-9 sm:py-10">
         <div className="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-brand-100">
+            <div className="inline-flex items-center gap-2 rounded-full border border-border bg-secondary-soft px-3 py-1 text-xs font-medium text-secondary">
               <Sparkles className="h-3.5 w-3.5" aria-hidden />
               Shared by students, for students
             </div>
-            <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
+            <h2 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl text-text">
               Good things happen when we share.
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
+            <p className="mt-2 text-sm leading-relaxed text-text-muted sm:text-base">
               Find a research role, internship, hackathon, or project — and help your peers find theirs.
             </p>
           </div>
@@ -115,7 +114,7 @@ export function OpportunityBoard({
               type="button"
               onClick={() => setShowForm(true)}
               disabled={!isAvailable}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-brand-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="nb-btn nb-btn-primary nb-bounce shrink-0 px-5 py-3 text-sm disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Plus className="h-4 w-4" aria-hidden />
               Share an opportunity
@@ -123,13 +122,13 @@ export function OpportunityBoard({
           ) : isAvailable ? (
             <Link
               href="/login?next=/opportunities"
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-ink-900 transition-colors hover:bg-brand-50"
+              className="nb-btn nb-btn-primary shrink-0 px-5 py-3 text-sm"
             >
               <Plus className="h-4 w-4" aria-hidden />
               Sign in to share
             </Link>
           ) : (
-            <span className="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold text-slate-300">
+            <span className="inline-flex shrink-0 items-center justify-center rounded-lg border border-border px-5 py-3 text-sm font-semibold text-text-muted">
               {status === "migration-required" ? "Setup required" : "Board coming soon"}
             </span>
           )}
@@ -148,10 +147,10 @@ export function OpportunityBoard({
                   type="button"
                   onClick={() => toggleDepartment(department)}
                   aria-pressed={active}
-                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition-colors ${
+                  className={`rounded-full px-3.5 py-2 text-sm font-medium transition-[background-color,border-color,color] duration-150 ease-out ${
                     active
-                      ? "bg-brand-600 text-white"
-                      : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                      ? "bg-primary text-on-primary border border-transparent"
+                      : "bg-surface-2 border border-border text-text-muted hover:bg-surface hover:border-border hover:text-text"
                   }`}
                 >
                   {department}
@@ -164,7 +163,7 @@ export function OpportunityBoard({
             <label className="relative block w-full sm:w-64">
               <span className="sr-only">Search opportunities</span>
               <Search
-                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary"
                 aria-hidden
               />
               <input
@@ -172,20 +171,20 @@ export function OpportunityBoard({
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search opportunities"
-                className="w-full rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-500"
+                className="w-full rounded-lg border border-border bg-surface py-2.5 pl-9 pr-3 text-sm text-text placeholder:text-text-muted focus:border-primary"
               />
             </label>
             <label className="relative flex items-center">
               <span className="sr-only">Sort opportunities</span>
               {sort === "popular" ? (
-                <ArrowUpWideNarrow className="pointer-events-none absolute left-3 h-4 w-4 text-slate-500" aria-hidden />
+                <ArrowUpWideNarrow className="pointer-events-none absolute left-3 h-4 w-4 text-secondary" aria-hidden />
               ) : (
-                <ArrowDownWideNarrow className="pointer-events-none absolute left-3 h-4 w-4 text-slate-500" aria-hidden />
+                <ArrowDownWideNarrow className="pointer-events-none absolute left-3 h-4 w-4 text-secondary" aria-hidden />
               )}
               <select
                 value={sort}
                 onChange={(event) => setSort(event.target.value as SortMode)}
-                className="w-full appearance-none rounded-lg border border-slate-300 bg-white py-2.5 pl-9 pr-8 text-sm font-medium text-slate-700 focus:border-brand-500 sm:w-auto"
+                className="w-full appearance-none rounded-lg border border-border bg-surface py-2.5 pl-9 pr-8 text-sm font-medium text-text focus:border-primary sm:w-auto"
               >
                 <option value="popular">Most upvoted</option>
                 <option value="newest">Newest</option>
@@ -198,7 +197,7 @@ export function OpportunityBoard({
         {/* Tag multi-select chips (shown only when there are tags)} */}
         {allTags.length > 0 && (
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by tag">
-            <span className="text-xs font-medium text-slate-500">Tags:</span>
+            <span className="text-xs font-medium text-text-muted">Tags:</span>
             {allTags.map((tag) => {
               const active = selectedTags.has(tag);
               return (
@@ -207,10 +206,10 @@ export function OpportunityBoard({
                   type="button"
                   onClick={() => toggleTag(tag)}
                   aria-pressed={active}
-                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`rounded-full px-3 py-1.5 text-xs font-medium transition-[background-color,border-color,color] duration-150 ease-out ${
                     active
-                      ? "bg-brand-600 text-white"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      ? "bg-primary text-on-primary border border-transparent"
+                      : "bg-surface-2 border border-border text-text-muted hover:bg-surface hover:border-border hover:text-text"
                   }`}
                 >
                   {tag}
@@ -224,7 +223,7 @@ export function OpportunityBoard({
           visibleOpportunities.length > 0 ? (
             <>
               {activeFilterCount > 0 ? (
-                <p className="text-sm text-brand-600 font-medium" aria-live="polite">
+                <p className="text-sm text-primary-text font-medium" aria-live="polite">
                   Showing {visibleOpportunities.length}{" "}
                   {visibleOpportunities.length === 1 ? "opportunity" : "opportunities"}
                   {selectedDepartments.size > 0 &&
@@ -235,7 +234,7 @@ export function OpportunityBoard({
                     ` (tag${selectedTags.size > 1 ? "s" : ""}: ${Array.from(selectedTags).join(", ")})`}
                 </p>
               ) : (
-                <p className="text-sm text-slate-500" aria-live="polite">
+                <p className="text-sm text-text-muted" aria-live="polite">
                   Showing {visibleOpportunities.length}{" "}
                   {visibleOpportunities.length === 1 ? "opportunity" : "opportunities"}
                 </p>
@@ -262,14 +261,14 @@ export function OpportunityBoard({
                   <button
                     type="button"
                     onClick={() => setShowForm(true)}
-                    className="rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="nb-btn nb-btn-primary px-4 py-2.5 text-sm"
                   >
                     Share the first opportunity
                   </button>
                 ) : (
                   <Link
                     href="/login?next=/opportunities"
-                    className="inline-flex rounded-lg bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700"
+                    className="nb-btn nb-btn-primary px-4 py-2.5 text-sm"
                   >
                     Sign in to share
                   </Link>
