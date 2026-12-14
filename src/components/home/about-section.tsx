@@ -26,11 +26,9 @@ export function AboutSection() {
             </Link>
           }
         />
-        <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-          <div>
-            <p className="body-copy">{aboutStatement}</p>
-          </div>
-          <ul className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+        <div className="mt-10">
+          <p className="body-copy">{aboutStatement}</p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-3">
             {aboutHighlights.map((highlight, index) => {
               const Icon = highlightIcons[index];
               return (
