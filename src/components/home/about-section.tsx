@@ -39,14 +39,14 @@ export function AboutSection() {
                     interactive
                     className="group flex h-full flex-col p-6"
                   >
-                    <span
-                      className="flex h-10 w-10 items-center justify-center rounded-lg bg-secondary-soft text-secondary shrink-0"
-                    >
-                      <Icon className="h-5 w-5" aria-hidden />
-                    </span>
-                    <span className="mt-4 flex h-6 w-6 items-center justify-center rounded-full bg-surface-2 text-xs font-bold text-secondary">
-                      {index + 1}
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-2 text-xs font-bold text-secondary">
+                        {index + 1}
+                      </span>
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-secondary-soft text-secondary">
+                        <Icon className="h-5 w-5" aria-hidden />
+                      </span>
+                    </div>
                     <h3 className="mt-4 font-semibold text-text">{highlight.title}</h3>
                     <p className="mt-1 text-sm leading-relaxed text-text-muted">{highlight.description}</p>
                   </Card>
