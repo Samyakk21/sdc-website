@@ -9,7 +9,7 @@ import { requireAdmin } from "@/lib/admin/guard";
 import { getResource } from "@/lib/resources-repo";
 
 export const metadata: Metadata = {
-  title: "Edit Resource — Admin",
+  title: "Edit Resource (Admin)",
   description: "Edit an SDC library resource.",
   robots: "noindex",
 };

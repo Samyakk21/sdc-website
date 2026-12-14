@@ -106,7 +106,7 @@ export function OpportunityBoard({
               Good things happen when we share.
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-text-muted sm:text-base">
-              Find a research role, internship, hackathon, or project — and help your peers find theirs.
+              Find a research role, internship, hackathon, or project, and help your peers find theirs.
             </p>
           </div>
           {isAvailable && isSignedIn ? (

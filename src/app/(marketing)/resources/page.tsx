@@ -31,7 +31,7 @@ export default function ResourcesPage() {
         ) : (
           <EmptyState
             title="Nothing in the library yet"
-            description="We only list a resource once there is something real to open — a link, a PDF, a video. For now, start with the compendiums above, and check our Linktree and blogs in the footer."
+            description="We only list a resource once there is something real to open: a link, a PDF, a video. For now, start with the compendiums above, and check our Linktree and blogs in the footer."
           />
         )}
       </Container>

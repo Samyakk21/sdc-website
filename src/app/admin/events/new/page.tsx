@@ -7,7 +7,7 @@ import { EventForm } from "@/app/admin/events/_form";
 import { requireAdmin } from "@/lib/admin/guard";
 
 export const metadata: Metadata = {
-  title: "Create Event — Admin",
+  title: "Create Event (Admin)",
   description: "Create a new SDC event.",
   robots: "noindex",
 };

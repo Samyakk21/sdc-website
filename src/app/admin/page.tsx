@@ -27,7 +27,7 @@ export default async function AdminOverviewPage() {
       <PageHeader
         eyebrow="Admin"
         title="Overview"
-        description="Manage SDC content — events, resources, and opportunity submissions."
+        description="Manage SDC content: events, resources, and opportunity submissions."
       />
       <Container className="py-10 sm:py-12">
         <SectionHeading
@@ -42,7 +42,7 @@ export default async function AdminOverviewPage() {
           </div>
           <div className="nb-card p-6">
             <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Opportunities pending review</p>
-            <p className="mt-2 text-2xl font-bold text-slate-900">—</p>
+            <p className="mt-2 text-2xl font-bold text-slate-900">N/A</p>
             <p className="mt-1 text-xs text-slate-500">Moderation queue coming soon.</p>
           </div>
           <div className="nb-card p-6">
@@ -74,7 +74,7 @@ export default async function AdminOverviewPage() {
           <div className="nb-card bg-surface-2 p-6">
             <h3 className="font-semibold text-slate-900">Opportunity moderation</h3>
             <p className="mt-1 text-sm text-slate-600">Approving student submissions.</p>
-            <p className="mt-3 text-xs text-slate-500">Coming soon — page on hold.</p>
+            <p className="mt-3 text-xs text-slate-500">Coming soon. Page on hold.</p>
           </div>
         </div>
 

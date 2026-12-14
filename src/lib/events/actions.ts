@@ -70,7 +70,7 @@ export async function registerForEvent(
   if (row.capacity !== null) {
     const seatsFilled = await getSeatsFilled(row.id);
     if (seatsFilled >= row.capacity) {
-      return { ok: false, message: "Sorry — this event is fully booked." };
+      return { ok: false, message: "Sorry, this event is fully booked." };
     }
   }
 

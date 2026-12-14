@@ -35,7 +35,7 @@ export const initiatives: Initiative[] = [
   },
   {
     slug: "ylac-policy-collective",
-    title: "YLAC Policy Collective — IISER Bhopal Chapter",
+    title: "YLAC Policy Collective (IISER Bhopal Chapter)",
     shortTitle: "YLAC Policy",
     description:
       "A student-led chapter of the YLAC Policy Collective, building public-policy awareness through dialogue, research, and civic engagement.",
@@ -76,4 +76,4 @@ export const aboutHighlights = [
 ];
 
 export const aboutStatement =
-  "SDC is the driving force behind student development at our institute. We're not just another council — we're your partners in growth, connecting the dots between where you are and where you want to be.";
+  "SDC is the driving force behind student development at our institute. We're not just another council. We're your partners in growth, connecting the dots between where you are and where you want to be.";

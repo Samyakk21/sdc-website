@@ -69,7 +69,7 @@ export default async function AdminResourcesListPage() {
                     </td>
                     <td className="px-6 py-4">{row.type}</td>
                     <td className="px-6 py-4">
-                      {row.category ?? <span className="text-slate-400">—</span>}
+                      {row.category ?? <span className="text-slate-400">Not set</span>}
                     </td>
                     <td className="px-6 py-4">
                       {row.is_published ? (

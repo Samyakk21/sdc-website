@@ -51,7 +51,7 @@ export default function CotMPage() {
       <PageHeader
         eyebrow="Career of the Month"
         title="One field, one month, one structured path"
-        description="Each month, Career of the Month takes you deep into a career domain — through events, resources, and activities put together so you actually walk away knowing the field."
+        description="Each month, Career of the Month takes you deep into a career domain: through events, resources, and activities put together so you actually walk away knowing the field."
       />
 
       <Container className="pt-8 sm:pt-10">
@@ -64,7 +64,7 @@ export default function CotMPage() {
             January.
           </p>
           <p className="mt-2 text-sm text-text-muted">
-            First topic: Bioinformatics — to be confirmed.
+            First topic: Bioinformatics (to be confirmed).
           </p>
         </section>
       </Container>

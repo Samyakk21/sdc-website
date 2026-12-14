@@ -49,7 +49,7 @@ export default function EventsPage() {
                 id="announcements-heading"
                 eyebrow="Announcements"
                 title="News & notices"
-                description="Official updates from the council — enrolment deadlines, launches, and important information."
+                description="Official updates from the council: enrolment deadlines, launches, and important information."
               />
               <ol className="mt-8 space-y-4">
                 {sortedAnnouncements.map((announcement) => (

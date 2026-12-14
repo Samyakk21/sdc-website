@@ -147,7 +147,7 @@ export default async function DashboardPage() {
               <EmptyState
                 icon={<CalendarX2 className="h-8 w-8" aria-hidden />}
                 title="Nothing open right now"
-                description="Check back soon — new events open regularly."
+                description="Check back soon. New events open regularly."
               />
             </div>
           </section>

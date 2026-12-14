@@ -14,7 +14,7 @@ export function InitiativesSection({ limit = 6 }: { limit?: number }) {
         <SectionHeader
           eyebrow="What we do"
           title="Six core verticals working together"
-          description="Every initiative exists to accelerate your growth — from placements and careers to leadership and entrepreneurship."
+          description="Every initiative exists to accelerate your growth: from placements and careers to leadership and entrepreneurship."
           divider
           action={
             <Button href="/initiatives" variant="outline" size="sm">

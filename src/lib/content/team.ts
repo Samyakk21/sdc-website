@@ -90,7 +90,7 @@ export const teamGroups: TeamGroup[] = [
         email: "sanjay25@iiserb.ac.in",
       }),
       t("Sant Solanki", "Operations and PR", "/images/team/sant.jpg", {
-        quote: "Take my advice — I'm not using it.",
+        quote: "Take my advice: I'm not using it.",
         linkedin: "https://www.linkedin.com/in/sant-solanki-7bb548393/",
         email: "sant25@iiserb.ac.in",
       }),

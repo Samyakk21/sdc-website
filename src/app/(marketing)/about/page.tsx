@@ -20,14 +20,14 @@ export default function AboutPage() {
       <PageHeader
         eyebrow="About"
         title="The Student Development Council"
-        description="SDC is the driving force behind student development at IISER Bhopal — your partners in growth, connecting the dots between where you are and where you want to be."
+        description="SDC is the driving force behind student development at IISER Bhopal: your partners in growth, connecting the dots between where you are and where you want to be."
       />
       <Container className="py-16 sm:py-20">
         <div className="max-w-3xl space-y-6 text-base leading-relaxed text-text-muted sm:text-lg">
           <p>{aboutStatement}</p>
           <p>
             Through careers, competitions, conversations, and communities, we run initiatives that help students
-            build skills, explore paths, and open doors — from placements and internships to entrepreneurship,
+            build skills, explore paths, and open doors: from placements and internships to entrepreneurship,
             leadership, and beyond.
           </p>
         </div>

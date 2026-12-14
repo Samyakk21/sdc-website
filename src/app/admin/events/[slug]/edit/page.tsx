@@ -9,7 +9,7 @@ import { requireAdmin } from "@/lib/admin/guard";
 import { getEventRow } from "@/lib/events-repo";
 
 export const metadata: Metadata = {
-  title: "Edit Event — Admin",
+  title: "Edit Event (Admin)",
   description: "Edit an SDC event.",
   robots: "noindex",
 };

@@ -7,7 +7,7 @@ import { ResourceForm } from "@/app/admin/resources/_form";
 import { requireAdmin } from "@/lib/admin/guard";
 
 export const metadata: Metadata = {
-  title: "Create Resource — Admin",
+  title: "Create Resource (Admin)",
   description: "Create a new SDC library resource.",
   robots: "noindex",
 };

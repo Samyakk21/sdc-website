@@ -15,7 +15,7 @@ export function AboutSection() {
         <SectionHeader
           eyebrow="About"
           title="Who we are"
-          description="The Student Development Council accelerates student growth at IISER Bhopal — placements, careers, leadership, and entrepreneurship."
+          description="The Student Development Council accelerates student growth at IISER Bhopal: placements, careers, leadership, and entrepreneurship."
           divider
           action={
             <Link

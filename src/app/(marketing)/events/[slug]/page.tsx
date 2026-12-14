@@ -45,7 +45,7 @@ export function generateMetadata({ params }: PageProps<"/events/[slug]">): Promi
     if (!event) return {};
     const description =
       event.description.split("\n")[0].trim().slice(0, 160) ||
-      `${event.title} — an SDC event at IISER Bhopal.`;
+      `${event.title}, an SDC event at IISER Bhopal.`;
     return pageMetadata({
       title: event.title,
       description,
@@ -129,7 +129,7 @@ export default async function EventPage({ params }: PageProps<"/events/[slug]">)
       <>
         <h2 className="text-lg font-semibold text-text">Registration opening soon</h2>
         <p className="mt-2 text-sm leading-relaxed text-text-muted">
-          Keep an eye on this page — registration will open closer to the event.
+          Keep an eye on this page. Registration will open closer to the event.
         </p>
       </>
     );

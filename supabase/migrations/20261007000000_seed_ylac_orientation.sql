@@ -11,7 +11,7 @@ values (
   'ylac-policy-chapter-workshop-orientation',
   'YLAC Policy Chapter Workshop Orientation',
   'An interactive session on mastering policy case competitions.',
-  $$Looking to learn how policy problems are analysed and transformed into practical solutions? Join the YLAC Policy Chapter Workshop Orientation — an interactive session on mastering Policy Case Competitions!
+  $$Looking to learn how policy problems are analysed and transformed into practical solutions? Join the YLAC Policy Chapter Workshop Orientation, an interactive session on mastering Policy Case Competitions!
 
 What you'll learn:
 • Root Cause Analysis: uncovering real issues behind policy failures.
@@ -20,7 +20,7 @@ What you'll learn:
 • Feasible Solutions: creating realistic plans within budgets and legal frameworks.
 • Effective Pitching: packaging recommendations into winning presentations.
 
-About YLAC Policy Chapter: a student-led platform at IISER Bhopal for exploring public policy through real-world data, mentored projects, and case competitions. Open to all academic disciplines — no prior experience required!
+About YLAC Policy Chapter: a student-led platform at IISER Bhopal for exploring public policy through real-world data, mentored projects, and case competitions. Open to all academic disciplines; no prior experience required!
 
 Participants will receive an official certificate from the Student Development Council (SDC) upon completion.
 

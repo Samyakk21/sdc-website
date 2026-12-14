@@ -60,7 +60,7 @@ export function CompendiumSection({ compendiums }: { compendiums: Compendium[] }
           </ul>
           <p className="mt-6 text-sm leading-relaxed text-slate-600">
             Students from all academic disciplines and years are encouraged to explore these resources
-            and begin planning their applications early — we hope these compendiums prove invaluable in
+            and begin planning their applications early; we hope these compendiums prove invaluable in
             kickstarting your internship journey.
           </p>
         </div>

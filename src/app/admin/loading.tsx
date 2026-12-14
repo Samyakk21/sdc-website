@@ -8,7 +8,7 @@ export default function AdminLoading() {
       <PageHeader
         eyebrow="Admin"
         title="Overview"
-        description="Manage SDC content — events, resources, and opportunity submissions."
+        description="Manage SDC content: events, resources, and opportunity submissions."
       />
       <Container className="py-10 sm:py-12">
         <LoadingLabel label="Loading admin" />
