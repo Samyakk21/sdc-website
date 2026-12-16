@@ -7,7 +7,6 @@ import { Menu, X, LogOut } from "lucide-react";
 
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
-import { Badge } from "@/components/ui/badge";
 import { mun } from "@/lib/mun";
 import { signOut } from "@/lib/supabase/actions";
 
@@ -142,25 +141,28 @@ export function Navbar({ session }: { session: NavbarSession }) {
             const active = isActive(link.href);
             return (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  aria-current={active ? "page" : undefined}
-                  aria-label={link.isNew ? `${link.label} (new)` : undefined}
-                  className={`relative rounded-md px-2.5 py-2 text-center text-sm font-medium leading-tight hover:opacity-80 ${
-                    active
-                      ? "text-primary-text after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:rounded-full after:bg-primary"
-                      : "text-text"
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    {link.isNew ? (
-                      <Badge tone="brand" className="shrink-0">
-                        New
-                      </Badge>
-                    ) : null}
+                <span className="relative inline-flex">
+                  <Link
+                    href={link.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative rounded-md px-2.5 py-2 text-center text-sm font-medium leading-tight hover:opacity-80 ${
+                      active
+                        ? "text-primary-text after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:rounded-full after:bg-primary"
+                        : "text-text"
+                    }`}
+                  >
                     {link.label}
-                  </span>
-                </Link>
+                    {link.isNew ? <span className="sr-only"> (new)</span> : null}
+                  </Link>
+                  {link.isNew ? (
+                    <span
+                      className="nb-sticker nb-sticker-sm absolute -left-2.5 -top-[9px]"
+                      aria-hidden
+                    >
+                      NEW!
+                    </span>
+                  ) : null}
+                </span>
               </li>
             );
           })}
@@ -240,26 +242,29 @@ export function Navbar({ session }: { session: NavbarSession }) {
             const active = isActive(link.href);
             return (
               <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={() => setOpen(false)}
-                  aria-current={active ? "page" : undefined}
-                  aria-label={link.isNew ? `${link.label} (new)` : undefined}
-                  className={`relative block rounded-md px-3 py-2.5 text-sm font-medium hover:opacity-80 ${
-                    active
-                      ? "text-primary-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-primary"
-                      : "text-text"
-                  }`}
-                >
-                  <span className="inline-flex items-center gap-1.5">
-                    {link.isNew ? (
-                      <Badge tone="brand" className="shrink-0">
-                        New
-                      </Badge>
-                    ) : null}
+                <span className="relative block">
+                  <Link
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={active ? "page" : undefined}
+                    className={`relative block rounded-md px-3 py-2.5 text-sm font-medium hover:opacity-80 ${
+                      active
+                        ? "text-primary-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-primary"
+                        : "text-text"
+                    }`}
+                  >
                     {link.label}
-                  </span>
-                </Link>
+                    {link.isNew ? <span className="sr-only"> (new)</span> : null}
+                  </Link>
+                  {link.isNew ? (
+                    <span
+                      className="nb-sticker nb-sticker-sm absolute -left-0.5 -top-[5px]"
+                      aria-hidden
+                    >
+                      NEW!
+                    </span>
+                  ) : null}
+                </span>
               </li>
             );
           })}
