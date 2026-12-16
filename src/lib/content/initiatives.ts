@@ -1,4 +1,5 @@
 import type { Initiative } from "@/lib/types";
+import { mun } from "@/lib/mun";
 
 export const initiatives: Initiative[] = [
   {
@@ -32,6 +33,9 @@ export const initiatives: Initiative[] = [
     description:
       "To cultivate a generation of informed, empathetic, and dynamic leaders.",
     status: "active",
+    // Internal route, so the card links through next/link instead of a new tab.
+    internalHref: mun.route,
+    isNew: mun.showNewBadge,
   },
   {
     slug: "ylac-policy-collective",

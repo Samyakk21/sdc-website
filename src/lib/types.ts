@@ -6,6 +6,10 @@ export type Initiative = {
   status: "active" | "planned";
   /** external site for the initiative, when it lives outside this website */
   href?: string;
+  /** public route on this site for the initiative, when it has its own page */
+  internalHref?: string;
+  /** show a small "New" tag on the initiative card */
+  isNew?: boolean;
 };
 
 export type EventStatus =

@@ -7,6 +7,8 @@ import { Menu, X, LogOut } from "lucide-react";
 
 import { Brand } from "@/components/layout/brand";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
+import { Badge } from "@/components/ui/badge";
+import { mun } from "@/lib/mun";
 import { signOut } from "@/lib/supabase/actions";
 
 export type NavbarSession = {
@@ -107,11 +109,13 @@ export function Navbar({ session }: { session: NavbarSession }) {
     session?.role === "admin" || session?.role === "super_admin",
   );
 
-  const navLinks = [
+  const navLinks: { href: string; label: string; isNew?: boolean }[] = [
     { href: "/team", label: "Team" },
     { href: "/initiatives", label: "Initiatives" },
     { href: "/events", label: "Events" },
     { href: "/opportunities", label: "Opportunities" },
+    // The MUN page carries the same "New" tag as its Initiatives card.
+    { href: mun.route, label: "MUN", isNew: mun.showNewBadge },
     { href: "/cotm", label: "Career of the Month" },
     { href: "/resources", label: "Resources" },
     { href: "/about", label: "About" },
@@ -141,13 +145,21 @@ export function Navbar({ session }: { session: NavbarSession }) {
                 <Link
                   href={link.href}
                   aria-current={active ? "page" : undefined}
+                  aria-label={link.isNew ? `${link.label} (new)` : undefined}
                   className={`relative rounded-md px-2.5 py-2 text-center text-sm font-medium leading-tight hover:opacity-80 ${
                     active
                       ? "text-primary-text after:absolute after:bottom-0 after:left-2.5 after:right-2.5 after:h-0.5 after:rounded-full after:bg-primary"
                       : "text-text"
                   }`}
                 >
-                  {link.label}
+                  <span className="inline-flex items-center gap-1.5">
+                    {link.isNew ? (
+                      <Badge tone="brand" className="shrink-0">
+                        New
+                      </Badge>
+                    ) : null}
+                    {link.label}
+                  </span>
                 </Link>
               </li>
             );
@@ -232,13 +244,21 @@ export function Navbar({ session }: { session: NavbarSession }) {
                   href={link.href}
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
+                  aria-label={link.isNew ? `${link.label} (new)` : undefined}
                   className={`relative block rounded-md px-3 py-2.5 text-sm font-medium hover:opacity-80 ${
                     active
                       ? "text-primary-text after:absolute after:bottom-1 after:left-3 after:right-3 after:h-0.5 after:rounded-full after:bg-primary"
                       : "text-text"
                   }`}
                 >
-                  {link.label}
+                  <span className="inline-flex items-center gap-1.5">
+                    {link.isNew ? (
+                      <Badge tone="brand" className="shrink-0">
+                        New
+                      </Badge>
+                    ) : null}
+                    {link.label}
+                  </span>
                 </Link>
               </li>
             );

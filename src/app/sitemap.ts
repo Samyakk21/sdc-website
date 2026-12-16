@@ -3,6 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 
 import { listEvents } from "@/lib/events-repo";
 import { tracks } from "@/lib/content/tracks";
+import { mun } from "@/lib/mun";
 import { absoluteUrl } from "@/lib/seo";
 
 const publicRoutes: Array<{
@@ -14,6 +15,7 @@ const publicRoutes: Array<{
   { path: "/events", priority: 0.9, changeFrequency: "daily" },
   { path: "/opportunities", priority: 0.9, changeFrequency: "daily" },
   { path: "/initiatives", priority: 0.8, changeFrequency: "monthly" },
+  { path: mun.route, priority: 0.8, changeFrequency: "monthly" },
   { path: "/resources", priority: 0.8, changeFrequency: "weekly" },
   { path: "/cotm", priority: 0.7, changeFrequency: "monthly" },
   { path: "/team", priority: 0.6, changeFrequency: "yearly" },

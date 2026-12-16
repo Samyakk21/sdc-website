@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { connection } from "next/server";
 
 import { Hero } from "@/components/home/hero";
+import { MunStrip } from "@/components/home/mun-strip";
 import { AboutSection } from "@/components/home/about-section";
 import { InitiativesSection } from "@/components/home/initiatives-section";
 import { EventsSection, EventsSectionSkeleton } from "@/components/home/events-section";
@@ -27,6 +28,9 @@ export default function HomePage() {
     <>
       <Hero />
       {announcements.length > 0 ? <AnnouncementsSection announcements={announcements} /> : null}
+      {/* MUN "NEW!" strip sits directly above "Who we are", whether or not the
+          announcements section is rendered. */}
+      <MunStrip />
       <AboutSection />
       <InitiativesSection />
       {/* The events list is the only DB read on the page; stream it in so the
